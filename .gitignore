@@ -8,5 +8,8 @@ public/
 
 # Local dependencies and caches
 .codegraph/
+.serena/
+.rtk/*
+!.rtk/filters.toml
 .venv/
 .env
