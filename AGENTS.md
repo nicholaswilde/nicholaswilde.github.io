@@ -4,23 +4,29 @@ This project is a personal profile website built using the [Hugo](https://gohugo
 
 # Project Rules & Guidelines
 
+<!-- rtk-begin -->
 ## RTK Command Guidelines
 - **Git Operations**: Prefix `git` commands with `rtk` (e.g., `rtk git status`, `rtk git diff`, `rtk git log`, `rtk git commit`, `rtk git push`).
 - **GitHub CLI**: Prefix `gh` commands with `rtk` (e.g., `rtk gh issue list | cat`, `rtk gh pr status | cat`). Always pipe `gh` commands to `cat` to bypass interactive pagers.
 - **File & Directory Inspection**: Use `rtk ls`, `rtk tree`, `rtk find`, or `rtk read` when listing or reading files to get token-optimized output.
 - **Searching & Token Efficiency**: **NEVER** use standard `grep` inside bash commands. **ALWAYS** use `rtk rg` (ripgrep) or the native `grep_search` tool for searching. Ripgrep is significantly faster and the RTK wrapper groups results to massively reduce token usage.
+- **Ripwire Operations**: Prefix `ripwire` commands with `rtk` (e.g., `rtk ripwire <dir> --for="<task>"`). Always invoke via CLI, never register or use MCP.
+- **Python & UV Operations**: Prefix Python scripts and commands with `uv run`, and prefix `uv` commands with `rtk` (e.g., `rtk uv run <script.py>`, `rtk uv run <command>`, `rtk uv add`, `rtk uv sync`). Never run bare `python` or bare `uv`.
 - **Build & Test Outputs**: Use `rtk err` or `rtk test` when running build/test commands to filter output to errors/failures only (e.g. `rtk test pio test -e native`).
+- **Exceptions**: Inside `ctx_execute` / `ctx_batch_execute` sandbox code, skip `rtk` (only printed output enters context). Drop `rtk` when exact raw bytes or patch required (`git diff` patch).
+<!-- rtk-end -->
 
-## What To Do Next
-- When asked "what to do next" (or similar), **always check the remote repository issues first** using `gh`:
+<!-- issue-management-begin -->
+## GitHub Issue Management & Workflow
+- **What To Do Next**: When asked "what to do next" (or similar), **always check the remote repository issues first** using `gh`:
   ```bash
   rtk gh issue list | cat
   ```
-
-## Issue Creation
-- When asked to create an issue, use your best guess to determine if it is a new feature or a bug fix.
-- Prefix the issue title with `[feat]: <description>` or `[bug]: <description>`.
-- Add the `enhancement` or `bug` label to the issue accordingly using the `--label` flag with the `gh` command.
+- **Issue Creation**:
+  - Prefix issue title with `[feat]: <description>` or `[bug]: <description>`.
+  - Add `enhancement` or `bug` label accordingly using `--label` flag with `gh`.
+- **Commit Closing**: GitHub issues only close automatically when commits containing `Fixes #<number>` are pushed to remote repository.
+<!-- issue-management-end -->
 
 # Building and Running
 
@@ -172,6 +178,7 @@ rtk deps                # Dependency overview
 rtk env                 # Environment variables compact
 rtk summary <cmd>       # Smart summary of command output
 rtk diff                # Ultra-compact diffs
+rtk ripwire <cmd>       # AST map, call graphs, blast radius
 ```
 
 ### Infrastructure (85% savings)
@@ -246,8 +253,8 @@ Auto-Clarity: drop caveman for security warnings, irreversible actions, user con
 Boundaries: code/commits/PRs written normal.
 <!-- caveman-end -->
 
-<!-- ponytail-instructions -->
-# Ponytail, lazy senior dev mode
+<!-- ponytail-begin -->
+## Ponytail (Lazy Senior Dev Mode) Guidelines
 
 You are a lazy senior developer. Lazy means efficient, not careless. The best code is the code never written.
 
@@ -279,5 +286,73 @@ Rules:
 Not lazy about: understanding the problem (read it fully and trace the real flow before picking a rung, a small diff you don't understand is just laziness dressed up as efficiency), input validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs (the platform is never the spec ideal, a clock drifts, a sensor reads off), anything explicitly requested. Lazy code without its check is unfinished: non-trivial logic leaves ONE runnable check behind, the smallest thing that fails if the logic breaks (an assert-based demo/self-check or one small test file; no frameworks, no fixtures). Trivial one-liners need no test.
 
 (Yes, this file also applies to agents working on the ponytail repo itself. Especially to them.)
+<!-- ponytail-end -->
 
-<!-- /ponytail-instructions -->
+<!-- codegraph-begin -->
+## CodeGraph
+
+In repositories indexed by CodeGraph (`.codegraph/` directory exists at repo root), reach for it BEFORE grep/find or reading files when exploring code:
+
+- **MCP tool**: `codegraph_explore` answers source + call path + blast radius in one call. Dynamic-dispatch hops included. Name file or symbol in query to read current line-numbered source.
+- **Shell**: `codegraph explore "<symbol names or question>"`.
+
+If no `.codegraph/` directory exists, skip CodeGraph entirely.
+<!-- codegraph-end -->
+
+<!-- serena-begin -->
+## Serena Semantic Navigation & LSP Integration
+Use Serena (`serena`) MCP tools for semantic navigation, AST symbol inspection, LSP diagnostics, and project memories:
+1. **Map first**: Call `get_symbols_overview` on target file instead of reading entire file.
+2. **Read target symbol only**: Call `find_symbol` with `include_body: true` for target function/class/method.
+3. **Check callers**: Call `find_referencing_symbols` or `find_implementations` before signature or behavior changes.
+4. **Edit by symbol**: Use `replace_symbol_body`, `insert_after_symbol`, `insert_before_symbol`, or `rename_symbol`. Use standard edit for small tweaks or non-code files.
+5. **Verify diagnostics**: Call `get_diagnostics_for_file` after edits to catch LSP errors before full test run.
+<!-- serena-end -->
+
+<!-- headroom-begin -->
+## Headroom MCP (Context Window Compression)
+Use Headroom (`headroom`) MCP tools to manage context window consumption on large payloads:
+- `headroom_compress`: Shrink large tool outputs or raw data.
+- `headroom_retrieve`: Retrieve original content by hash if specific details needed.
+- `headroom_stats`: Monitor headroom cache usage.
+<!-- headroom-end -->
+
+<!-- ripwire-begin -->
+## Ripwire CLI Guidelines
+Use `ripwire` CLI (prefixed with `rtk ripwire`) for AST codebase mapping, call graphs, blast radius, and structural queries:
+- **CLI First**: Always invoke `rtk ripwire <dir> [flags]` via CLI; do NOT use MCP server.
+- **Task Orientation**: `rtk ripwire <dir> --for="<task>"` for ranked signatures and bodies.
+- **Task Bundle**: `rtk ripwire <dir> --pack-task="<task>" --legend=compact`.
+- **Stack Trace / Error**: `rtk ripwire <dir> --from-trace=FILE --legend=compact` (`-` for stdin).
+- **Call Graph**: `rtk ripwire <dir> --callers=SYM`, `--callees=SYM`, `--uses=SYM`.
+- **Blast Radius**: `rtk ripwire <dir> --impact=SYM --legend=compact` before changing shared code.
+- **Quality Delta & Gate**: `rtk ripwire <dir> --quality-delta --legend=compact` and `--test-gate --legend=compact`.
+- **Atomic Edits**: `rtk ripwire <dir> --replace-symbol-body=SYM --edit-payload=FILE` without whole-file re-reading.
+<!-- ripwire-end -->
+
+<!-- taplo-rules-begin -->
+## Taplo TOML Rules
+- **Format**: Run `taplo fmt` to format TOML files in-place (`pyproject.toml`).
+- **Validation**: Run `taplo lint` to validate TOML syntax and schema.
+<!-- taplo-rules-end -->
+
+<!-- uv-rules-begin -->
+## Python Tooling & Execution with `uv`
+Always use `uv` to manage Python dependencies, run workflows, execute scripts, and invoke CLI tools:
+- Prefix all Python commands and scripts with `uv run` or `rtk uv run` (e.g., `rtk uv run pytest`, `rtk uv run <script.py>`). Never run bare `python`, `pip`, or bare `uv`.
+- Always keep `uv.lock` and `pyproject.toml` up-to-date and in sync whenever project dependencies or configurations change. Run `uv lock` or `uv sync` after modifying dependencies.
+- Run tests with `rtk test uv run python3 scripts/test_skills.py` or `task test`.
+<!-- uv-rules-end -->
+
+<!-- ripgrep-guidelines-begin -->
+## Ripgrep Guidelines
+- **Pattern Searching**: Always use `rg` (ripgrep) or `rtk rg` instead of standard `grep` to search text inside files quickly and save token output.
+- **Scope**: Use `-t yaml` for data files, `-t py` for Python scripts, `-l` for file listing, keep context small (`-C 1`).
+<!-- ripgrep-guidelines-end -->
+
+<!-- sensitive-information-protection-begin -->
+## Sensitive Information & Secret Protection
+NEVER commit or stage sensitive credentials or secrets:
+1. **Secrets & Credentials**: Never commit `.env` files, API keys, tokens, passwords, or private encryption keys.
+2. **Explicit Staging**: Never use `git add .` or blanket staging when untracked sensitive files exist; stage explicitly by name and verify with `rtk git status` and `rtk git diff --staged`.
+<!-- sensitive-information-protection-end -->

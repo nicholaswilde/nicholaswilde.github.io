@@ -12,4 +12,12 @@ public/
 .rtk/*
 !.rtk/filters.toml
 .venv/
+__pycache__/
+*.pyc
 .env
+
+# Agent configuration
+.agents/*
+!.agents/skills/
+!.agents/rules/
+!.agents/skills_catalog.md

@@ -1,6 +1,6 @@
 ---
 name: add-skill
-description: Guides the agent on how to add a new skill to the portfolio skills list
+description: Add a new skill to the portfolio skills list in data/en/sections/skills.yaml. Trigger: /add-skill, "add skill", "add portfolio skill", "new skill".
 ---
 ## 1.0 SYSTEM DIRECTIVE
 You are an AI coding assistant. Your task is to guide the user or proceed with adding a skill to Nicholas Wilde's personal portfolio. You must follow the instructions below to ensure data integrity and layout consistency.
@@ -56,9 +56,22 @@ The script/task supports the following command-line arguments:
 ## 4.0 VERIFICATION STEPS
 After modifying `data/en/sections/skills.yaml`, you must run validation and check quality gates:
 
-1. **Syntax Check:** Ensure the YAML file compiles correctly.
+1. **Syntax Check:** Ensure the YAML file compiles correctly:
+   ```bash
+   task lint
+   ```
 2. **Build Test:** Build the Hugo site to verify it compiles:
    ```bash
    hugo --minify
    ```
 3. **Verify Links:** Check that the newly added `url` links are valid and active.
+
+---
+
+## 5.0 COMMIT CONVENTIONS
+When committing changes linked to a GitHub issue, ensure the commit message references the issue using GitHub's auto-closing syntax:
+```bash
+rtk git commit -m "feat(skills): add <skill-name>
+
+Fixes #<number>"
+```
