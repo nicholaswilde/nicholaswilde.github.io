@@ -12,8 +12,8 @@ This project is a personal profile website built using the [Hugo](https://gohugo
 - **Searching & Token Efficiency**: **NEVER** use standard `grep` inside bash commands. **ALWAYS** use `rtk rg` (ripgrep) or the native `grep_search` tool for searching. Ripgrep is significantly faster and the RTK wrapper groups results to massively reduce token usage.
 - **Ripwire Operations**: Prefix `ripwire` commands with `rtk` (e.g., `rtk ripwire <dir> --for="<task>"`). Always invoke via CLI, never register or use MCP.
 - **Python & UV Operations**: Prefix Python scripts and commands with `uv run`, and prefix `uv` commands with `rtk` (e.g., `rtk uv run <script.py>`, `rtk uv run <command>`, `rtk uv add`, `rtk uv sync`). Never run bare `python` or bare `uv`.
-- **Build & Test Outputs**: Use `rtk err` or `rtk test` when running build/test commands to filter output to errors/failures only (e.g. `rtk test pio test -e native`).
-- **Exceptions**: Inside `ctx_execute` / `ctx_batch_execute` sandbox code, skip `rtk` (only printed output enters context). Drop `rtk` when exact raw bytes or patch required (`git diff` patch).
+- **Build & Test Outputs**: Use `rtk err` or `rtk test` when running build/test commands to filter output to errors/failures only (e.g. `rtk test uv run scripts/test_skills.py`).
+- **Exceptions**: Inside `ctx_execute` / `ctx_batch` sandbox code, skip `rtk` (only printed output enters context). Drop `rtk` when exact raw bytes or patch required (`git diff` patch).
 <!-- rtk-end -->
 
 <!-- issue-management-begin -->
@@ -224,14 +224,16 @@ Overall average: **60-90% token reduction** on common development operations.
 
 <!-- context-mode-begin -->
 ## Context-Mode Routing Guidelines
-- **Derive, Do Not Dump**: Do NOT use `ctx_execute_file` or `ctx_execute` to dump whole file or full config. Print only specific value, matches, count, or known line range needed.
-- **Tool Call Surface**: When using MCP wrappers, call `call_mcp_tool` with `ServerName: "context-mode_context-mode"` (or `"context-mode"`) and `ToolName: "ctx_execute"`, `"ctx_execute_file"`, `"ctx_batch_execute"`, `"ctx_fetch_and_index"`, `"ctx_search"`, or `"ctx_index"`.
+
+- **Derive, Do Not Dump**: Do NOT use `ctx_execute` (with or without `file`) to dump whole file or full config. Print only specific value, matches, count, or known line range needed.
+- **Tool Call Surface**: When using MCP wrappers, call `call_mcp_tool` with `ServerName: "context-mode_context-mode"` (or `"context-mode"`) and `ToolName: "ctx_execute"`, `"ctx_batch"`, `"ctx_index"`, `"ctx_search"`, `"ctx_resume"`, `"ctx_stats"`, or `"ctx_doctor"`.
+- **Plugin MCP Server**: Retain plugin MCP server; do not duplicate `context-mode` in `mcp_config.json`.
 - **Mandatory Routing**:
   - For analyze/count/filter/compare/search/parse/transform tasks, write code with `ctx_execute` and print only final answer.
-  - For analyzing/exploring inside file, use `ctx_execute_file`. Use native `read_file` only when editing requires exact bytes or small known range.
-  - Use `ctx_batch_execute` for multi-command repository reconnaissance.
+  - For analyzing/exploring inside file, use `ctx_execute` with `file` param (pass absolute path if MCP CWD differs from repo root). Use native `read_file` only when editing requires exact bytes or small known range.
+  - Use `ctx_batch` for multi-command repository reconnaissance.
   - Use `ctx_execute` for shell commands whose output may exceed short fixed answer.
-  - Use `ctx_fetch_and_index` for web content, then `ctx_search` to query it.
+  - Use `ctx_index` (`url`) for web content, then `ctx_search` to query it.
   - Return only derived answers, concise summaries, selected snippets, or file paths.
 <!-- context-mode-end -->
 
@@ -330,10 +332,22 @@ Use `ripwire` CLI (prefixed with `rtk ripwire`) for AST codebase mapping, call g
 - **Atomic Edits**: `rtk ripwire <dir> --replace-symbol-body=SYM --edit-payload=FILE` without whole-file re-reading.
 <!-- ripwire-end -->
 
+<!-- context7-begin -->
+## Context7 Live Docs CLI (`ctx7`)
+
+Use `ctx7` CLI inside `ctx_execute` (`language: "shell"`) FIRST for library, framework, SDK, and GitHub-indexed project docs before `search_web`:
+
+- **CLI Only**: Invoke `ctx7` (`npx -y ctx7@latest` fallback); no MCP server.
+- **One-Step Search**: `ctx7 search "<query>" --library <name> [--library-version <ver>]`.
+- **Resolve + Query**: `ctx7 library <name> "<query>"` -> `ctx7 docs <libraryId> "<query>"`.
+- **Source / Upgrades**: `ctx7 code <libraryId> "<pattern>"`, `ctx7 get-upgrade-guide <libraryId> <from> [to]`.
+- **Boundary**: Use `ctx_index` (`url`) for arbitrary URLs; `search_web` only if `ctx7` has no match.
+<!-- context7-end -->
+
 <!-- taplo-rules-begin -->
 ## Taplo TOML Rules
-- **Format**: Run `taplo fmt` to format TOML files in-place (`pyproject.toml`).
-- **Validation**: Run `taplo lint` to validate TOML syntax and schema.
+- **Format**: Run `rtk taplo fmt` to format TOML files in-place (`pyproject.toml`).
+- **Validation**: Run `rtk taplo lint` to validate TOML syntax and schema.
 <!-- taplo-rules-end -->
 
 <!-- uv-rules-begin -->
@@ -341,7 +355,7 @@ Use `ripwire` CLI (prefixed with `rtk ripwire`) for AST codebase mapping, call g
 Always use `uv` to manage Python dependencies, run workflows, execute scripts, and invoke CLI tools:
 - Prefix all Python commands and scripts with `uv run` or `rtk uv run` (e.g., `rtk uv run pytest`, `rtk uv run <script.py>`). Never run bare `python`, `pip`, or bare `uv`.
 - Always keep `uv.lock` and `pyproject.toml` up-to-date and in sync whenever project dependencies or configurations change. Run `uv lock` or `uv sync` after modifying dependencies.
-- Run tests with `rtk test uv run python3 scripts/test_skills.py` or `task test`.
+- Run tests with `rtk test uv run scripts/test_skills.py` or `task lint`.
 <!-- uv-rules-end -->
 
 <!-- ripgrep-guidelines-begin -->

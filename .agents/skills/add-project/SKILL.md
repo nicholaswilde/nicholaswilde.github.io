@@ -35,8 +35,6 @@ Each project entry under the `projects:` list should adhere to the following sch
 
 ---
 
----
-
 ## 3.0 AUTOMATED ADDITION VIA TASK / SCRIPT
 You can use the automated Python script or Taskfile task to append a new project to `data/en/sections/projects.yaml`.
 
