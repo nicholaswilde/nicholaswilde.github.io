@@ -25,6 +25,8 @@ buttons:
     filter: "digital-clock"
   - name: Web Flasher
     filter: "web-flasher"
+  - name: Dashboard
+    filter: "dashboard"
 
 projects:
   - name: sysmqttd
@@ -196,3 +198,10 @@ projects:
     timeline: "Present"
     summary: "🌐 Flash your ESP32 device directly from the browser ⚡"
     tags: ["esp32", "web-flasher"]
+  - name: "gh-stats"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/gh-stats
+    url: https://nicholaswilde.io/gh-stats/
+    timeline: "Present"
+    summary: "📊 Zero-build static GitHub Pages analytics dashboard with Catppuccin theme and ESP32 Web Flasher tracking ⭐"
+    tags: ["hobby", "code", "dashboard"]
