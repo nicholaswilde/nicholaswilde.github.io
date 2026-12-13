@@ -11,6 +11,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
+      DART_SASS_VERSION: 1.109.0
       HUGO_CACHEDIR: /tmp/hugo_cache
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
@@ -27,6 +28,14 @@ jobs:
         with:
           hugo-version: 'latest'
           extended: true
+
+      # install Dart Sass (required by Hugo >= 0.170.0 for css.Sass)
+      - name: Install Dart Sass
+        run: |
+          mkdir -p "${HOME}/.local"
+          curl -sfL --output-dir "${{ runner.temp }}" -O "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          tar -C "${HOME}/.local" -xf "${{ runner.temp }}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          echo "${HOME}/.local/dart-sass" >> "${GITHUB_PATH}"
 
       - name: "Setup cache"
         uses: actions/cache@v4
