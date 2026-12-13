@@ -27,6 +27,13 @@ buttons:
     filter: "web-flasher"
   - name: Dashboard
     filter: "dashboard"
+  - name: Homelab
+    filter: "homelab"
+  - name: MCP
+    filter: "mcp"
+  - name: Data Science
+    filter: "data-science"
+
 
 projects:
   - name: sysmqttd
@@ -37,7 +44,7 @@ projects:
     summary: >-
         An ultra-lightweight system monitoring & GPIO actuation daemon in Rust for
         low-resource SBCs with zero-config Home Assistant MQTT autodiscovery.
-    tags: ["hobby", "code"]
+    tags: ["hobby", "code", "homelab"]
   - name: side-eye
     role: Owner
     logo: /images/side-eye.png
@@ -51,7 +58,7 @@ projects:
     repo: https://nicholaswilde.io/frame-fi
     timeline: "Present"
     summary: "Wireless freedom for digital picture frames."
-    tags: ["hobby", "code"]
+    tags: ["hobby", "code", "homelab"]
   - name: homelab
     role: Owner
     logo: /images/home.png
@@ -65,7 +72,7 @@ projects:
     repo: https://nicholaswilde.io/home-assistant
     timeline: "Present"
     summary: "My Home Assistant configuration."
-    tags: ["hobby", "code"]
+    tags: ["hobby", "code", "homelab"]
   - name: libbash
     role: Owner
     logo: /images/libbash.png
@@ -197,7 +204,7 @@ projects:
     url: http://nicholaswilde.io/esp32-web-flasher/
     timeline: "Present"
     summary: "🌐 Flash your ESP32 device directly from the browser ⚡"
-    tags: ["esp32", "web-flasher"]
+    tags: ["esp32", "web-flasher", "cyd"]
   - name: "gh-stats"
     role: "Owner"
     repo: https://github.com/nicholaswilde/gh-stats
@@ -205,3 +212,128 @@ projects:
     timeline: "Present"
     summary: "📊 Zero-build static GitHub Pages analytics dashboard with Catppuccin theme and ESP32 Web Flasher tracking ⭐"
     tags: ["hobby", "code", "dashboard"]
+  - name: "pvectl"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/pvectl
+    url: https://nicholaswilde.io/pvectl/
+    timeline: "Present"
+    summary: "💻 A fast, agent-friendly Rust CLI for Proxmox VE for managing standalone and clustered Proxmox nodes, LXC containers, VMs, snapshots, logs, Wake-on-LAN, and parallel pct exec / SSH fan-out."
+    tags: ["hobby", "code", "homelab"]
+  - name: "relwatch"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/relwatch
+    url: https://nicholaswilde.io/relwatch/
+    timeline: "Present"
+    summary: "🔭 Declarative, concurrent Rust CLI for tracking installed vs upstream release versions 📦"
+    tags: ["hobby", "code", "homelab"]
+  - name: "photo-frame-sync"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/photo-frame-sync
+    url: https://github.com/nicholaswilde/photo-frame-sync
+    timeline: "Present"
+    summary: "🖼️  Sync a Google Photos album zip to a digital photo frame USB drive  "
+    tags: ["hobby", "code", "homelab"]
+  - name: "tfa"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/tfa
+    url: https://nicholaswilde.io/tfa/
+    timeline: "Present"
+    summary: "🔐 Fast, lightweight, and secure command-line Two-Factor Authentication (2FA/TOTP/HOTP) generator and manager in Rust 🦀"
+    tags: ["hobby", "code", "homelab"]
+  - name: "mdfm"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/mdfm
+    url: https://nicholaswilde.io/mdfm/
+    timeline: "Present"
+    summary: "📄 jq for Markdown frontmatter: query, mutate, delete, and validate YAML and TOML frontmatter without modifying the Markdown body 🔧"
+    tags: ["hobby", "code"]
+  - name: "inventory-agent"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/inventory-agent
+    url: https://github.com/nicholaswilde/inventory-agent
+    timeline: "Present"
+    summary: "📦 Intelligent inventory management agent for Homebox, featuring image ingestion, manual extraction, and appliance querying 🤖"
+    tags: ["hobby", "code", "homelab"]
+  - name: "hbctl"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/hbctl
+    url: https:/nicholaswilde.io/hbctl
+    timeline: "Present"
+    summary: "📦 A fast, agent-friendly Rust CLI for remote Homebox v0.26+ instances 🏠"
+    tags: ["hobby", "code", "homelab"]
+  - name: "enstow"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/enstow
+    url: https:/nicholaswilde.io/enstow
+    timeline: "Present"
+    summary: "📦 Secret-aware dotfile manager combining stow symlinking with sops and age decryption in Rust 🦀"
+    tags: ["hobby", "code", "homelab"]
+  - name: "catppuccin-rgb565"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/catppuccin-rgb565
+    url: https://github.com/nicholaswilde/catppuccin-rgb565
+    timeline: "Present"
+    summary: "🎨 Catppuccin color palette (all 4 flavors) pre-converted to RGB565 for TFT/OLED displays. 🐱"
+    tags: ["hobby", "code", "cyd", "esp32"]
+  - name: "cyd-photo-frame"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/cyd-photo-frame
+    timeline: "Present"
+    summary: "🖼️ A digital photo frame for the ESP32 Cheap Yellow Display (CYD) 📟"
+    tags: ["hobby", "code", "esp32", "cyd"]
+  - name: "cyd-flight-radar"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/cyd-flight-radar
+    timeline: "Present"
+    summary: "✈️ A real-time flight radar for the ESP32 Cheap Yellow Display using the adsb.fi API 🎯"
+    tags: ["hobby", "code", "esp32", "cyd"]
+  - name: "cyd-wifi-analyzer"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/cyd-wifi-analyzer
+    timeline: "Present"
+    summary: "📶 Interactive 2.4 GHz spectrum analyzer, AP catalog, and signal tracker for ESP32 CYD using LVGL v8 and Catppuccin 📟"
+    tags: ["hobby", "code", "esp32", "cyd"]
+  - name: "cyd-bluetooth-tracker"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/cyd-bluetooth-tracker
+    timeline: "Present"
+    summary: "📡 Interactive BLE beacon scanner, proximity locator, and signal tracker for ESP32 CYD using LVGL v8 and Catppuccin 📟"
+    tags: ["hobby", "code", "esp32", "cyd"]
+  - name: "esp32-sourdough-assistant"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/esp32-sourdough-assistant
+    timeline: "Present"
+    summary: "🥖 Offline sourdough bread baking assistant powered by an on-device micro-LLM on ESP32-S3 with OpenAI-compatible WiFi API"
+    tags: ["hobby", "code", "esp32"]
+  - name: "qbittorrent-mcp-rs"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/qbittorrent-mcp-rs
+    timeline: "Present"
+    summary: "🧲 A qBittorrent MCP server written in Rust 🤖"
+    tags: ["hobby", "code", "homelab", "mcp"]
+  - name: "proxmox-mcp-rs"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/proxmox-mcp-rs
+    timeline: "Present"
+    summary: "🦀 A Rust implementation of a Proxmox MCP server 🤖"
+    tags: ["hobby", "code", "homelab", "mcp"]
+  - name: "recipes-mcp-rs"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/recipes-mcp-rs
+    timeline: "Present"
+    summary: "🍲 A Rust MCP server for importing, parsing, scaling, formatting, and searching recipes in Cooklang format"
+    tags: ["hobby", "code", "mcp"]
+  - name: "the-great-british-bake-off"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/the-great-british-bake-off
+    url: https://the-great-british-bake-off.streamlit.app/
+    timeline: "Present"
+    summary: "🍰 Comprehensive tidy dataset, AI training corpus, and Streamlit app for The Great British Bake Off 🥧"
+    tags: ["hobby", "code", "data-science"]
+  - name: "the-amazing-race"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/the-amazing-race
+    url: https://the-amazing-race.streamlit.app/
+    timeline: "Present"
+    summary: "🗂️ Comprehensive tidy dataset, AI training corpus, and Streamlit app for The Amazing Race 🏁"
+    tags: ["hobby", "code", "data-science"]

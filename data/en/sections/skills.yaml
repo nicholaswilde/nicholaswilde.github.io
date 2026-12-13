@@ -107,3 +107,7 @@ skills:
     categories: ["culinary"]
     url: "https://en.wikipedia.org/wiki/Baking"
     summary: "Proficient in baking breads, pastries, and desserts, including sourdough techniques and recipe scaling."
+  - name: Agentic Coding
+    icon: "fas fa-robot"
+    categories: [""]
+    summary: "Proficient in agentic coding workflows, pairing AI-generated code with automated CI/CD testing and code coverage tracking to enforce code quality."
