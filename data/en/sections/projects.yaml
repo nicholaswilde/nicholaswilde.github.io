@@ -33,6 +33,8 @@ buttons:
     filter: "mcp"
   - name: Data Science
     filter: "data-science"
+  - name: PCB
+    filter: "pcb"
 
 
 projects:
@@ -337,3 +339,10 @@ projects:
     timeline: "Present"
     summary: "🗂️ Comprehensive tidy dataset, AI training corpus, and Streamlit app for The Amazing Race 🏁"
     tags: ["hobby", "code", "data-science"]
+  - name: "tscircuit-boards"
+    role: "Owner"
+    repo: https://github.com/nicholaswilde/tscircuit-boards
+    url: https://nicholaswilde.io/tscircuit-boards/
+    timeline: "Present"
+    summary: "🔌 TDD-driven PCB and schematic designs built with tscircuit ⚡"
+    tags: ["hobby", "code", "pcb"]
