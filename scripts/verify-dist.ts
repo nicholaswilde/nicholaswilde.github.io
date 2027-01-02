@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { extname, join, relative } from 'node:path';
+import sharp from 'sharp';
 
 const distDir = join(process.cwd(), 'dist');
 const errors: string[] = [];
@@ -114,6 +115,28 @@ if (existsSync(astroAssetsDir)) {
   }
 }
 
+const imageExts = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
+const imageDirs = ['src/assets/photos', 'src/assets/images', 'public/images'];
+let checkedImages = 0;
+
+for (const relDir of imageDirs) {
+  const fullDir = join(process.cwd(), relDir);
+  if (!existsSync(fullDir)) continue;
+  for (const entry of readdirSync(fullDir, { withFileTypes: true })) {
+    if (!entry.isFile() || !imageExts.has(extname(entry.name).toLowerCase())) continue;
+    const fullPath = join(fullDir, entry.name);
+    checkedImages++;
+    const meta = await sharp(fullPath).metadata();
+    const found: string[] = [];
+    if (meta.exif) found.push('exif');
+    if (meta.xmp) found.push('xmp');
+    if (meta.iptc) found.push('iptc');
+    if (found.length > 0) {
+      errors.push(`Image contains metadata [${found.join(', ')}]: ${relDir}/${entry.name}`);
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`verify-dist failed with ${errors.length} error(s):`);
   for (const err of errors) {
@@ -123,5 +146,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `verify-dist passed: ${htmlFiles.length} HTML files, ${requiredFiles.length} required files, bun.lock OK, 0 broken internal links/assets.`,
+  `verify-dist passed: ${htmlFiles.length} HTML files, ${requiredFiles.length} required files, ${checkedImages} metadata-free images, bun.lock OK, 0 broken internal links/assets.`,
 );

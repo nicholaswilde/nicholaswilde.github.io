@@ -6,8 +6,7 @@ category: "woodworking"
 shelves: ["woodworking-kitchen"]
 tags: ["hobby", "woodworking"]
 role: "Owner"
-albumUrl: "https://photos.app.goo.gl/LJHS58xKZ7is7tcV8"
-image: "../../assets/photos/plane.jpg"
+image: "../../assets/photos/shaker-end-table-01.webp"
 featured: true
 featuredOrder: 6
 ---
@@ -18,4 +17,4 @@ A cherry Shaker end table built using traditional hand-tool woodworking techniqu
 
 - Crafted in solid cherry with classic tapered legs and clean Shaker proportions.
 - Layout and joinery completed with hand planes, chisels, and back saws.
-- Browse the full build progression in the linked Google Photos album.
+- Features a flush-fit drawer with hand-cut half-blind dovetails and a turned wooden knob.

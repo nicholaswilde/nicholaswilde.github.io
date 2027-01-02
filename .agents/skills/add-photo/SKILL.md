@@ -35,6 +35,7 @@ Behavior:
 - Converts each image to `<baseSlug>-01.webp`, `<baseSlug>-02.webp`, … and strips EXIF/GPS metadata.
 - `--replace-project-photos` deletes old placeholder entries for `--project` and removes their asset files only if unreferenced elsewhere (preserving shared assets like `plane.jpg` used by other builds).
 - `--set-hero --hero-index=N` sets the linked project's `image:` frontmatter to the Nth imported image (1-based).
+- When no Takeout sidecar `description` exists, inspect each imported `.webp` image with `read_file` and update its `title` and `caption` in `src/content/photos/<slug>.md` to describe what is actually shown.
 
 Preview first with `--dry-run`:
 ```bash

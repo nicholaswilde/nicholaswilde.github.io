@@ -8,7 +8,7 @@ tags: ["hobby", "code"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/solar-battery-charger"
 url: "https://nicholaswilde.io/solar-battery-charger"
-image: "../../assets/photos/charger.jpg"
+image: "../../assets/photos/solar-battery-charger.webp"
 stars: 2
 ---
 
