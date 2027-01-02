@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { getRepoStarsMap, resolveStars } from '../../lib/github';
@@ -13,11 +14,22 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const starsMap = await getRepoStarsMap();
+const [starsMap, allPhotos] = await Promise.all([
+  getRepoStarsMap(),
+  getCollection('photos'),
+]);
 const stars = resolveStars(project.data.repo, project.data.stars, starsMap);
 const { Content } = await render(project);
 const { title, summary, year, category, tags, role, repo, url, flashUrl, albumUrl, image } =
   project.data;
+
+const projectPhotos = allPhotos
+  .filter((photo) => photo.data.projectSlug === project.id)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const showGallery =
+  projectPhotos.length > 1 ||
+  (projectPhotos.length === 1 && (!image || projectPhotos[0].data.image.src !== image.src));
 ---
 
 <Layout title={title} description={summary}>
@@ -97,17 +109,64 @@ const { title, summary, year, category, tags, role, repo, url, flashUrl, albumUr
 
     {image && (
       <figure class="overflow-hidden rounded-[14px] border border-edge bg-mantle">
-        <img
-          src={image}
-          alt={title}
-          class="max-h-[420px] w-full object-cover"
-        />
+        {image.width >= 640 ? (
+          <Image
+            src={image}
+            alt={title}
+            widths={[640, 1024]}
+            sizes="(max-width: 1024px) 100vw, 896px"
+            format="webp"
+            class="max-h-[420px] w-full object-cover"
+          />
+        ) : (
+          <Image
+            src={image}
+            alt={title}
+            format="webp"
+            class="mx-auto max-h-48 w-auto object-contain p-6"
+          />
+        )}
       </figure>
     )}
 
     <div class="prose-garden">
       <Content />
     </div>
+
+    {showGallery && (
+      <section aria-labelledby="build-photos-heading" class="space-y-4 border-t border-edge pt-6">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="build-photos-heading" class="text-xl font-bold tracking-tight text-fg">
+            Build Photos
+          </h2>
+          <a href="/photos" class="text-sm font-medium text-accent hover:underline">
+            All photos →
+          </a>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {projectPhotos.map((photo) => (
+            <figure class="overflow-hidden rounded-[14px] border border-edge bg-mantle">
+              <Image
+                src={photo.data.image}
+                alt={photo.data.title}
+                widths={[400, 800]}
+                sizes="(max-width: 640px) 100vw, 440px"
+                format="webp"
+                loading="lazy"
+                class="h-60 w-full object-cover"
+              />
+              <figcaption class="space-y-1 p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-semibold text-fg">{photo.data.title}</span>
+                  <span class="font-mono text-xs text-sub">{photo.data.date}</span>
+                </div>
+                <p class="text-xs text-sub">{photo.data.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
 
     {tags.length > 0 && (
       <div class="flex flex-wrap gap-2 border-t border-edge pt-6">

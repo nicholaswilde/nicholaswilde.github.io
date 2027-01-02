@@ -7,7 +7,7 @@ shelves: ["woodworking-kitchen"]
 tags: ["hobby", "woodworking"]
 role: "Owner"
 albumUrl: "https://photos.app.goo.gl/LJHS58xKZ7is7tcV8"
-image: "/images/plane.jpg"
+image: "../../assets/photos/plane.jpg"
 featured: true
 featuredOrder: 6
 ---

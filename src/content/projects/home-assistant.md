@@ -8,7 +8,7 @@ tags: ["hobby", "code", "homelab"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/home-assistant"
 url: "https://nicholaswilde.io/home-assistant"
-image: "/images/home-assistant.png"
+image: "../../assets/images/home-assistant.png"
 stars: 2
 ---
 

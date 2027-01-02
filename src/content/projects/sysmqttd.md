@@ -7,7 +7,7 @@ shelves: ["rust-cli"]
 tags: ["hobby", "code", "homelab"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/sysmqttd"
-image: "/images/sysmqttd.png"
+image: "../../assets/images/sysmqttd.png"
 stars: 0
 featured: true
 featuredOrder: 1

@@ -8,7 +8,7 @@ tags: ["hobby", "code"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/home-cluster"
 url: "https://nicholaswilde.io/home-cluster"
-image: "/images/k8s-at-home.png"
+image: "../../assets/images/k8s-at-home.png"
 stars: 26
 ---
 

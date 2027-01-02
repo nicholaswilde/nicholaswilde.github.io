@@ -11,7 +11,8 @@
     "verify": "bun scripts/verify-dist.ts",
     "test": "bun test scripts/",
     "add-project": "bun scripts/add-project.ts",
-    "add-skill": "bun scripts/add-skill.ts"
+    "add-skill": "bun scripts/add-skill.ts",
+    "add-photo": "bun scripts/add-photo.ts"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

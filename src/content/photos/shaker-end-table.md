@@ -1,7 +1,7 @@
 ---
 title: "Shaker End Table"
 caption: "Cherry Shaker end table built with traditional hand-tool joinery and tapered legs."
-image: "/images/plane.jpg"
+image: "../../assets/photos/plane.jpg"
 date: "2020"
 category: "woodworking"
 projectSlug: "shaker-end-table"

@@ -8,7 +8,7 @@ tags: ["hobby", "code"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/recipes"
 url: "https://nicholaswilde.io/recipes"
-image: "/images/cooklang.png"
+image: "../../assets/images/cooklang.png"
 stars: 52
 ---
 

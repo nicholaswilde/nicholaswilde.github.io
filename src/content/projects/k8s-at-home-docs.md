@@ -7,7 +7,7 @@ shelves: ["homelab-mcp"]
 tags: ["hobby", "code"]
 role: "Contributor"
 repo: "https://github.com/k8s-at-home/docs"
-image: "/images/k8s-at-home.png"
+image: "../../assets/images/k8s-at-home.png"
 ---
 
 Docs for k8s@home

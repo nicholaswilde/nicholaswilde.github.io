@@ -7,7 +7,7 @@ shelves: ["woodworking-kitchen"]
 tags: ["hobby", "woodworking"]
 role: "Owner"
 albumUrl: "https://www.instagram.com/p/B-25_RoDUum/"
-image: "/images/plane.jpg"
+image: "../../assets/photos/plane.jpg"
 ---
 
 A compact quarter-inch oak herb planter box built for kitchen herbs and garden tinkering.

@@ -14,23 +14,24 @@ export const PROJECT_CATEGORIES = [
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    year: z.string(),
-    category: z.enum(PROJECT_CATEGORIES),
-    shelves: z.array(z.string()).default([]),
-    tags: z.array(z.string()).default([]),
-    repo: z.string().optional(),
-    url: z.string().optional(),
-    flashUrl: z.string().optional(),
-    albumUrl: z.string().optional(),
-    image: z.string().optional(),
-    role: z.string().default('Owner'),
-    stars: z.number().optional(),
-    featured: z.boolean().default(false),
-    featuredOrder: z.number().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      year: z.string(),
+      category: z.enum(PROJECT_CATEGORIES),
+      shelves: z.array(z.string()).default([]),
+      tags: z.array(z.string()).default([]),
+      repo: z.string().optional(),
+      url: z.string().optional(),
+      flashUrl: z.string().optional(),
+      albumUrl: z.string().optional(),
+      image: image().optional(),
+      role: z.string().default('Owner'),
+      stars: z.number().optional(),
+      featured: z.boolean().default(false),
+      featuredOrder: z.number().optional(),
+    }),
 });
 
 const notes = defineCollection({
@@ -48,16 +49,17 @@ const notes = defineCollection({
 
 const photos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/photos' }),
-  schema: z.object({
-    title: z.string(),
-    caption: z.string(),
-    image: z.string(),
-    date: z.string(),
-    category: z.enum(['woodworking', 'hardware']),
-    projectSlug: z.string().optional(),
-    albumUrl: z.string().optional(),
-    order: z.number().default(99),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      caption: z.string(),
+      image: image(),
+      date: z.string(),
+      category: z.enum(['woodworking', 'hardware']),
+      projectSlug: z.string().optional(),
+      albumUrl: z.string().optional(),
+      order: z.number().default(99),
+    }),
 });
 
 export const collections = { projects, notes, photos };

@@ -37,7 +37,7 @@ Options:
   --url <url>                Live demo or docs URL
   --flash-url <url>          Browser Web Flasher URL
   --album-url <url>          External photo album URL
-  --image <path>             Image path under public/ (e.g. /images/foo.png)
+  --image <path>             Asset path under src/assets/ (e.g. ../../assets/photos/foo.jpg)
   --role <str>               Project role (default: Owner)
   --stars <int>              Fallback GitHub star count
   --featured                 Mark project as featured on home page
@@ -48,7 +48,6 @@ Options:
   --remove                   Delete src/content/projects/<slug>.md
   --dry-run                  Print output without writing or deleting files
   --dir <path>               Projects directory (default: src/content/projects)
-  --public-dir <path>        Public assets directory (default: public)
   --help                     Show this help message
 `;
 
@@ -109,7 +108,6 @@ try {
       remove: { type: 'boolean', default: false },
       'dry-run': { type: 'boolean', default: false },
       dir: { type: 'string', default: 'src/content/projects' },
-      'public-dir': { type: 'string', default: 'public' },
       help: { type: 'boolean', default: false },
     },
     strict: true,
@@ -125,7 +123,6 @@ if (values.help) {
 
 const title = (values.title ?? values.name) as string | undefined;
 const dir = values.dir as string;
-const publicDir = values['public-dir'] as string;
 const dryRun = Boolean(values['dry-run']);
 const remove = Boolean(values.remove);
 const update = Boolean(values.update);
@@ -175,12 +172,14 @@ if (existsSync(targetPath) && !update) {
 
 const image = values.image as string | undefined;
 if (image) {
-  if (!image.startsWith('/')) {
-    fail(`--image must start with "/" (e.g. /images/example.png), got "${image}".`);
+  if (!image.startsWith('../../assets/')) {
+    fail(
+      `--image must start with "../../assets/" (e.g. ../../assets/photos/example.jpg), got "${image}".`,
+    );
   }
-  const diskImage = join(publicDir, image.replace(/^\/+/, ''));
+  const diskImage = join(dir, image);
   if (!existsSync(diskImage)) {
-    fail(`Image file not found at ${diskImage}.`);
+    fail(`Asset image file not found at ${diskImage}.`);
   }
 }
 

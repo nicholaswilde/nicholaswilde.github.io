@@ -8,7 +8,7 @@ tags: ["hobby", "code"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/libbash"
 url: "https://nicholaswilde.io/libbash"
-image: "/images/libbash.png"
+image: "../../assets/images/libbash.png"
 stars: 0
 ---
 

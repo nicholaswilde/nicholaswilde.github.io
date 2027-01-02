@@ -93,6 +93,10 @@ tasks:
     desc: Add, update, or remove a skill in src/data/skills.json
     cmds:
       - bun run add-skill -- {{.CLI_ARGS}}
+  add-photo:
+    desc: Add, update, or remove a photo in src/assets/photos/ and src/content/photos/
+    cmds:
+      - bun run add-photo -- {{.CLI_ARGS}}
   uv-sync:
     desc: Run uv sync to synchronize python dependencies
     cmds:

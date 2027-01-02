@@ -8,7 +8,7 @@ tags: ["hobby", "code"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/homelab"
 url: "https://nicholaswilde.io/homelab"
-image: "/images/home.png"
+image: "../../assets/images/home.png"
 stars: 7
 ---
 

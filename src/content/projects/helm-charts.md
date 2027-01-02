@@ -7,7 +7,7 @@ shelves: ["homelab-mcp"]
 tags: ["hobby", "code"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/helm-charts"
-image: "/images/helm.png"
+image: "../../assets/images/helm.png"
 stars: 77
 ---
 

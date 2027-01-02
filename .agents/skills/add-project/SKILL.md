@@ -20,7 +20,7 @@ Validated by `src/content.config.ts`:
 - `url` (string, optional): Live demo or docs URL.
 - `flashUrl` (string, optional): ESP32 Web Flasher URL.
 - `albumUrl` (string, optional): External photo album URL (e.g. woodworking builds).
-- `image` (string, optional): Asset path under `public/` (e.g. `/images/example.png`).
+- `image` (asset path, optional): Relative asset path under `src/assets/` (e.g. `../../assets/photos/example.jpg` or `../../assets/images/logo.png`).
 - `stars` (number, optional): Fallback GitHub star count when offline/rate-limited.
 - `featured` (boolean, default `false`): Show on home page featured grid.
 - `featuredOrder` (number, optional): Sort order on home page featured grid.
@@ -47,7 +47,7 @@ bun run add-project -- --slug=project-name --remove
 - `--shelves`: Comma-separated shelf IDs (auto-inferred if omitted).
 - `--tags`: Comma-separated tags.
 - `--repo`, `--url`, `--flash-url`, `--album-url`: Links.
-- `--image`: Path starting with `/` — script verifies file exists under `public/`.
+- `--image`: Path starting with `../../assets/` — script verifies file exists under `src/assets/`.
 - `--role`: Default `"Owner"`.
 - `--stars`, `--featured`, `--featured-order`: Star fallback and home page spotlight flags.
 - `--slug`: Override generated filename slug.

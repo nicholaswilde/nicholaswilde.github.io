@@ -7,7 +7,7 @@ shelves: ["esp32-cyd"]
 tags: ["hobby", "code"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/side-eye"
-image: "/images/side-eye.png"
+image: "../../assets/photos/side-eye.png"
 stars: 2
 ---
 

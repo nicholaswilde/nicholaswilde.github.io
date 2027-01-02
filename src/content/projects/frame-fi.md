@@ -8,7 +8,7 @@ tags: ["hobby", "code", "homelab"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/frame-fi"
 url: "https://nicholaswilde.io/frame-fi"
-image: "/images/wifi-refresh.png"
+image: "../../assets/images/wifi-refresh.png"
 stars: 1
 ---
 

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
@@ -20,9 +21,12 @@ const photos = (await getCollection('photos')).sort((a, b) => a.data.order - b.d
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {photos.map((photo) => (
       <figure class="flex h-full flex-col overflow-hidden rounded-[14px] border border-edge bg-mantle">
-        <img
+        <Image
           src={photo.data.image}
           alt={photo.data.title}
+          widths={[400, 800]}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          format="webp"
           loading="lazy"
           class="h-52 w-full object-cover"
         />

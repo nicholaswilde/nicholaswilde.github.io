@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -6,7 +7,17 @@ interface Props {
 }
 
 const { photos } = Astro.props;
-const ordered = [...photos].sort((a, b) => a.data.order - b.data.order).slice(0, 6);
+const seenProjects = new Set<string>();
+const ordered = [...photos]
+  .sort((a, b) => a.data.order - b.data.order)
+  .filter((photo) => {
+    const slug = photo.data.projectSlug;
+    if (!slug) return true;
+    if (seenProjects.has(slug)) return false;
+    seenProjects.add(slug);
+    return true;
+  })
+  .slice(0, 6);
 ---
 
 <section aria-labelledby="photos-heading" class="mt-14">
@@ -27,9 +38,12 @@ const ordered = [...photos].sort((a, b) => a.data.order - b.data.order).slice(0,
           href={target}
           class="group relative w-44 shrink-0 overflow-hidden rounded-[10px] border border-edge bg-mantle transition-colors hover:border-accent"
         >
-          <img
+          <Image
             src={photo.data.image}
             alt={photo.data.title}
+            width={352}
+            height={256}
+            format="webp"
             loading="lazy"
             class="h-32 w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />

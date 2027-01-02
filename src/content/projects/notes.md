@@ -8,7 +8,7 @@ tags: ["hobby", "code"]
 role: "Owner"
 repo: "https://github.com/nicholaswilde/notes"
 url: "https://nicholaswilde.io/notes"
-image: "/images/notes.png"
+image: "../../assets/images/notes.png"
 stars: 6
 ---
 
