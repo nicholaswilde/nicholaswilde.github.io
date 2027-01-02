@@ -101,6 +101,19 @@ for (const file of htmlFiles) {
   }
 }
 
+const astroAssetsDir = join(distDir, '_astro');
+if (existsSync(astroAssetsDir)) {
+  for (const entry of readdirSync(astroAssetsDir, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith('.css')) continue;
+    const css = readFileSync(join(astroAssetsDir, entry.name), 'utf8');
+    if (css.includes('.text-base{color:')) {
+      errors.push(
+        `Tailwind token collision in dist/_astro/${entry.name}: .text-base sets color (rename --color-base to --color-canvas).`,
+      );
+    }
+  }
+}
+
 if (errors.length > 0) {
   console.error(`verify-dist failed with ${errors.length} error(s):`);
   for (const err of errors) {

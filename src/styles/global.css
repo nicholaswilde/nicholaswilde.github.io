@@ -30,7 +30,7 @@
 }
 
 @theme inline {
-  --color-base: var(--bg-base);
+  --color-canvas: var(--bg-base);
   --color-mantle: var(--bg-mantle);
   --color-surface0: var(--bg-surface0);
   --color-surface1: var(--bg-surface1);

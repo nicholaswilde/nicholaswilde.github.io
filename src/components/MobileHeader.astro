@@ -26,7 +26,7 @@ const isActive = (href: string) => {
     <div class="flex items-center gap-2">
       <button
         type="button"
-        class="theme-toggle inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-edge bg-base px-2.5 py-1.5 text-xs font-medium text-fg hover:border-accent"
+        class="theme-toggle inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-edge bg-canvas px-2.5 py-1.5 text-xs font-medium text-fg hover:border-accent"
         aria-pressed="false"
         aria-label="Switch to Catppuccin Latte light mode"
       >
@@ -37,7 +37,7 @@ const isActive = (href: string) => {
       <button
         id="mobile-menu-toggle"
         type="button"
-        class="inline-flex cursor-pointer items-center rounded-lg border border-edge bg-base px-3 py-1.5 text-xs font-medium text-fg hover:border-accent"
+        class="inline-flex cursor-pointer items-center rounded-lg border border-edge bg-canvas px-3 py-1.5 text-xs font-medium text-fg hover:border-accent"
         aria-expanded="false"
         aria-controls="mobile-menu-panel"
         aria-label="Toggle navigation menu"
@@ -57,7 +57,7 @@ const isActive = (href: string) => {
             aria-current={active ? 'page' : undefined}
             class:list={[
               'rounded-lg px-3 py-2 text-sm font-medium',
-              active ? 'bg-surface0 text-accent' : 'text-sub hover:bg-base hover:text-fg',
+              active ? 'bg-surface0 text-accent' : 'text-sub hover:bg-canvas hover:text-fg',
             ]}
           >
             {item.label}

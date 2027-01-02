@@ -103,7 +103,7 @@ Consistent rounded rectangles (`14px` cards, `10px` thumbnails/buttons, `6px` sm
 - `Footer`: Compact utility links and `© 2021-2027 Nicholas Wilde`.
 
 ## Do's and Don'ts
-- Do reference Tailwind semantic utilities backed by CSS custom properties (`bg-base`, `bg-mantle`, `text-fg`, `text-sub`, `text-accent`, `border-edge`).
+- Do reference Tailwind semantic utilities backed by CSS custom properties (`bg-canvas`, `bg-mantle`, `text-fg`, `text-sub`, `text-accent`, `border-edge`).
 - Do keep interactive JS minimal (theme toggle, mobile nav drawer, archive filter).
 - Don't hardcode ad-hoc hex colors in components when a token exists.
 - Don't ship unnecessary web fonts or heavy client-side frameworks.
