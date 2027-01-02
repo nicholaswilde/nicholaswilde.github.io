@@ -18,8 +18,39 @@ tasks:
     cmds:
       - gemini -m gemini-{{ .VER }}-pro
 
+  dev:
+    desc: Start Astro dev server on 0.0.0.0:4321 with Bun
+    cmds:
+      - bun run dev
+  build:
+    desc: Build Astro static site with Bun
+    cmds:
+      - bun run build
+  preview:
+    desc: Preview built Astro site on 0.0.0.0:4321 with Bun
+    cmds:
+      - bun run preview
+  check:
+    desc: Run Astro type and template checks
+    cmds:
+      - bun run check
+  verify:
+    desc: Validate built dist/ links, assets, CNAME, and lockfile
+    cmds:
+      - bun run verify
+  test:
+    desc: Run Bun unit tests for content scripts
+    cmds:
+      - bun run test
+  ci:
+    desc: Run full local CI validation (test, check, build, verify)
+    cmds:
+      - bun run test
+      - bun run check
+      - bun run build
+      - bun run verify
   install:
-    desc: Install hugo
+    desc: Install hugo (legacy)
     cmds:
       - brew install hugo
   update:
@@ -55,13 +86,13 @@ tasks:
       - uv run scripts/test_skills.py
       - yamllint-rs data/en/sections/
   add-project:
-    desc: Add a new project to projects.yaml
+    desc: Add, update, or remove a project in src/content/projects/
     cmds:
-      - uv run scripts/add_project.py {{.CLI_ARGS}}
+      - bun run add-project -- {{.CLI_ARGS}}
   add-skill:
-    desc: Add a new skill to skills.yaml
+    desc: Add, update, or remove a skill in src/data/skills.json
     cmds:
-      - uv run scripts/add_skill.py {{.CLI_ARGS}}
+      - bun run add-skill -- {{.CLI_ARGS}}
   uv-sync:
     desc: Run uv sync to synchronize python dependencies
     cmds:

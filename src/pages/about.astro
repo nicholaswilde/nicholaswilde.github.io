@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE, SKILL_GROUPS, SOCIAL_LINKS } from '../lib/site';
+---
+
+<Layout
+  title="About"
+  description="About Nicholas Wilde — Senior Director, Automation Design at Applied Medical, open-source creator, woodworker, and sourdough baker."
+>
+  <article class="space-y-12">
+    <section class="flex flex-col gap-6 sm:flex-row sm:items-start">
+      <img
+        src={SITE.avatar}
+        alt={SITE.author}
+        width="112"
+        height="112"
+        class="h-28 w-28 shrink-0 rounded-[14px] border border-edge object-cover"
+      />
+      <div class="space-y-3">
+        <h1 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">About Me</h1>
+        <p class="text-base leading-relaxed text-sub">
+          I&apos;m <strong class="text-fg">Nicholas Wilde</strong>, Senior Director of Automation Design at{' '}
+          <a
+            href="https://appliedmedical.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+          >
+            Applied Medical
+          </a>
+          . I studied Mechanical Engineering at Cal Poly and have spent the last decade-plus designing
+          custom manufacturing automation systems.
+        </p>
+        <p class="text-base leading-relaxed text-sub">
+          I&apos;m fascinated with how things work in all aspects of life — technological, spiritual,
+          social, political, and economical. Outside of work I spend time on traditional hand-tool
+          woodworking, open-source Rust and ESP32 programming, homelabbing, cooking, and baking
+          sourdough bread.{' '}
+          <a
+            href={SITE.teamMachinesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+          >
+            Check out the machines my team has designed →
+          </a>
+        </p>
+
+        <div class="flex flex-wrap gap-2 pt-2 text-sm font-medium">
+          <a
+            href={SITE.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg bg-accent px-4 py-2 text-base font-semibold hover:opacity-90"
+          >
+            Download Resume ↗
+          </a>
+          <a
+            href={SITE.emailHref}
+            class="rounded-lg border border-edge bg-mantle px-4 py-2 text-fg hover:border-accent hover:text-accent"
+          >
+            {SITE.email}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="skills-heading" class="space-y-5">
+      <h2 id="skills-heading" class="text-2xl font-bold tracking-tight text-fg">
+        Skills
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {SKILL_GROUPS.map((group) => (
+          <div class="rounded-[14px] border border-edge bg-mantle p-5">
+            <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-teal">
+              {group.name}
+            </h3>
+            <ul class="flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <li>
+                  {skill.url ? (
+                    <a
+                      href={skill.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={skill.summary}
+                      class="inline-flex rounded-full bg-surface0 px-3 py-1 text-xs font-medium text-fg transition-colors hover:bg-surface1 hover:text-accent"
+                    >
+                      {skill.name}
+                    </a>
+                  ) : (
+                    <span
+                      title={skill.summary}
+                      class="inline-flex rounded-full bg-surface0 px-3 py-1 text-xs font-medium text-fg"
+                    >
+                      {skill.name}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="connect-heading" class="space-y-4">
+      <h2 id="connect-heading" class="text-2xl font-bold tracking-tight text-fg">
+        Elsewhere
+      </h2>
+      <ul class="flex flex-wrap gap-2">
+        {SOCIAL_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+              rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+              class="inline-flex rounded-lg border border-edge bg-mantle px-3.5 py-2 text-sm font-medium text-sub transition-colors hover:border-accent hover:text-accent"
+            >
+              {link.label}
+              {link.href.startsWith('mailto:') ? '' : ' ↗'}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</Layout>

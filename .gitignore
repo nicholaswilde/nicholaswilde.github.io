@@ -4,7 +4,8 @@ node_modules/
 .vscode/
 .DS_Store
 .history/
-public/
+dist/
+.astro/
 
 # Local dependencies and caches
 .codegraph/
@@ -21,3 +22,4 @@ __pycache__/
 !.agents/skills/
 !.agents/rules/
 !.agents/skills_catalog.md
+!.agents/design.md

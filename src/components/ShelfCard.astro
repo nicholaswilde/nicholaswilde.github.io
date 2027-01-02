@@ -1,0 +1,39 @@
+---
+import type { ShelfMeta } from '../lib/site';
+
+interface Props {
+  shelf: ShelfMeta;
+  count: number;
+}
+
+const { shelf, count } = Astro.props;
+
+const accentClass =
+  shelf.accent === 'mauve'
+    ? 'text-mauve'
+    : shelf.accent === 'teal'
+      ? 'text-teal'
+      : 'text-accent';
+---
+
+<a
+  href={`/projects?shelf=${shelf.id}`}
+  class="group flex h-full flex-col justify-between rounded-[14px] border border-edge bg-mantle p-5 transition-colors hover:border-accent"
+>
+  <div>
+    <div class="flex items-center justify-between gap-3">
+      <h3 class:list={['text-base font-bold tracking-tight group-hover:underline', accentClass]}>
+        {shelf.title}
+      </h3>
+      <span class="rounded-full bg-surface0 px-2.5 py-0.5 font-mono text-xs text-sub">
+        {count}
+      </span>
+    </div>
+    <p class="mt-2 text-sm text-sub">
+      {shelf.description}
+    </p>
+  </div>
+  <p class="mt-4 font-mono text-xs text-sub/90">
+    {shelf.examples.join(' · ')}
+  </p>
+</a>

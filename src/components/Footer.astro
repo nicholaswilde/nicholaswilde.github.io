@@ -1,0 +1,32 @@
+---
+import { SITE } from '../lib/site';
+
+const footerLinks = [
+  { label: 'About', href: '/about', external: false },
+  { label: 'Projects', href: '/projects', external: false },
+  { label: 'Photos', href: '/photos', external: false },
+  { label: 'Uses', href: '/uses', external: false },
+  { label: 'Resume', href: SITE.resumeUrl, external: true },
+  { label: 'RSS', href: '/rss.xml', external: false },
+  { label: 'GitHub', href: SITE.githubUrl, external: true },
+  { label: SITE.email, href: SITE.emailHref, external: false },
+];
+---
+
+<footer class="mt-16 border-t border-edge py-8 text-sm text-sub">
+  <div class="flex flex-wrap gap-x-4 gap-y-2">
+    {footerLinks.map((link) => (
+      <a
+        href={link.href}
+        target={link.external ? '_blank' : undefined}
+        rel={link.external ? 'noopener noreferrer' : undefined}
+        class="transition-colors hover:text-accent"
+      >
+        {link.label}
+      </a>
+    ))}
+  </div>
+  <p class="mt-4 text-xs text-sub/80">
+    {SITE.copyright} · Built with Astro, Tailwind CSS &amp; Bun
+  </p>
+</footer>

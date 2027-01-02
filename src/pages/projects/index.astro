@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ProjectArchive from '../../components/ProjectArchive.astro';
+import { getRepoStarsMap, resolveStars } from '../../lib/github';
+
+const [projects, starsMap] = await Promise.all([
+  getCollection('projects'),
+  getRepoStarsMap(),
+]);
+
+const starsById: Record<string, number | undefined> = Object.fromEntries(
+  projects.map((project) => [
+    project.id,
+    resolveStars(project.data.repo, project.data.stars, starsMap),
+  ]),
+);
+---
+
+<Layout
+  title="Projects"
+  description="Full filterable archive of Rust CLIs, ESP32/CYD firmware, MCP servers, homelab projects, data science apps, and woodworking builds."
+>
+  <header class="mb-8 space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">Projects</h1>
+    <p class="max-w-2xl text-base text-sub">
+      {projects.length} open-source tools, ESP32/CYD displays, homelab setups, MCP servers, data apps,
+      and woodworking builds. Filter by category or jump in from a topic shelf.
+    </p>
+  </header>
+
+  <ProjectArchive projects={projects} starsById={starsById} />
+</Layout>

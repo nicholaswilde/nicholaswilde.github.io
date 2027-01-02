@@ -1,0 +1,26 @@
+---
+import { TIMELINE_ITEMS } from '../lib/site';
+---
+
+<section aria-labelledby="timeline-heading" class="mt-8">
+  <h2 id="timeline-heading" class="mb-4 text-sm font-semibold uppercase tracking-wider text-sub">
+    A brief timeline
+  </h2>
+  <ol class="space-y-3 border-l border-edge pl-4">
+    {TIMELINE_ITEMS.map((item) => (
+      <li class="relative flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+        <span
+          aria-hidden="true"
+          class="absolute -left-[21px] top-2 h-2 w-2 rounded-full bg-accent"
+        />
+        <span class="w-28 shrink-0 font-mono text-xs font-medium text-teal">
+          {item.period}
+        </span>
+        <div class="min-w-0">
+          <span class="text-sm font-semibold text-fg">{item.title}</span>
+          <span class="text-sm text-sub"> — {item.detail}</span>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

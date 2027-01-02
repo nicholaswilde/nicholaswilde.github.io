@@ -1,0 +1,137 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  notes: CollectionEntry<'notes'>[];
+}
+
+const { notes } = Astro.props;
+
+const sorted = [...notes].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const spotlight = sorted.find((note) => note.data.spotlight) ?? sorted[0];
+const featured = sorted
+  .filter((note) => note.id !== spotlight?.id && note.data.featured)
+  .slice(0, 3);
+const moreNotes = sorted.filter(
+  (note) => note.id !== spotlight?.id && !featured.some((item) => item.id === note.id),
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<section aria-labelledby="spotlight-heading" class="mt-14 space-y-6">
+  <div class="flex items-baseline justify-between gap-4">
+    <h2 id="spotlight-heading" class="text-2xl font-bold tracking-tight text-fg">
+      Latest &amp; Featured Notes
+    </h2>
+    <a href="/notes" class="text-sm font-medium text-accent hover:underline">
+      All notes →
+    </a>
+  </div>
+
+  {spotlight && (
+    <article class="rounded-[14px] border border-edge bg-mantle p-6 transition-colors hover:border-accent">
+      <div class="mb-2 flex flex-wrap items-center gap-2">
+        <span class="rounded-full bg-surface0 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-mauve">
+          Spotlight
+        </span>
+        <time
+          datetime={spotlight.data.date.toISOString()}
+          class="font-mono text-xs text-sub"
+        >
+          {formatDate(spotlight.data.date)}
+        </time>
+      </div>
+      <h3 class="text-xl font-bold tracking-tight text-fg">
+        <a href={`/notes/${spotlight.id}`} class="hover:text-accent">
+          {spotlight.data.title}
+        </a>
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-sub">
+        {spotlight.data.summary}
+      </p>
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5">
+          {spotlight.data.topics.map((topic) => (
+            <span class="rounded-full bg-surface0 px-2.5 py-0.5 text-xs text-teal">
+              {topic}
+            </span>
+          ))}
+        </div>
+        <a href={`/notes/${spotlight.id}`} class="text-sm font-medium text-accent hover:underline">
+          Read note →
+        </a>
+      </div>
+    </article>
+  )}
+
+  {featured.length > 0 && (
+    <div class="grid gap-4 sm:grid-cols-3">
+      {featured.map((note) => (
+        <article class="flex h-full flex-col justify-between rounded-[14px] border border-edge bg-mantle p-5 transition-colors hover:border-surface1">
+          <div>
+            <time
+              datetime={note.data.date.toISOString()}
+              class="font-mono text-xs text-sub"
+            >
+              {formatDate(note.data.date)}
+            </time>
+            <h3 class="mt-1.5 text-base font-bold leading-snug text-fg">
+              <a href={`/notes/${note.id}`} class="hover:text-accent">
+                {note.data.title}
+              </a>
+            </h3>
+            <p class="mt-2 text-xs leading-relaxed text-sub">
+              {note.data.summary}
+            </p>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {note.data.topics.slice(0, 2).map((topic) => (
+              <span class="rounded-full bg-surface0 px-2 py-0.5 text-[11px] text-sub">
+                {topic}
+              </span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+
+  {moreNotes.length > 0 && (
+    <div class="rounded-[14px] border border-edge bg-mantle/60 p-5">
+      <h3 class="mb-3 text-xs font-semibold uppercase tracking-wider text-sub">
+        More Notes
+      </h3>
+      <ul class="divide-y divide-edge">
+        {moreNotes.map((note) => (
+          <li class="flex flex-col gap-1.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <a href={`/notes/${note.id}`} class="text-sm font-medium text-fg hover:text-accent">
+                {note.data.title}
+              </a>
+              <div class="mt-1 flex flex-wrap gap-1.5">
+                {note.data.topics.map((topic) => (
+                  <span class="rounded-full bg-surface0 px-2 py-0.5 text-[11px] text-sub">
+                    {topic}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <time
+              datetime={note.data.date.toISOString()}
+              class="shrink-0 font-mono text-xs text-sub"
+            >
+              {formatDate(note.data.date)}
+            </time>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>

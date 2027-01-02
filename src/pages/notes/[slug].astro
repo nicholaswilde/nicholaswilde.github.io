@@ -1,0 +1,71 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const formattedDate = note.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<Layout title={note.data.title} description={note.data.summary}>
+  <nav aria-label="Breadcrumb" class="mb-6 text-sm text-sub">
+    <a href="/notes" class="hover:text-accent">← Back to Notes</a>
+  </nav>
+
+  <article class="space-y-8">
+    <header class="space-y-3 border-b border-edge pb-6">
+      <div class="flex flex-wrap items-center gap-2">
+        <time
+          datetime={note.data.date.toISOString()}
+          class="font-mono text-xs text-sub"
+        >
+          {formattedDate}
+        </time>
+        {note.data.spotlight && (
+          <span class="rounded-full bg-surface0 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-mauve">
+            Spotlight
+          </span>
+        )}
+      </div>
+      <h1 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">{note.data.title}</h1>
+      <p class="text-lg leading-relaxed text-sub">{note.data.summary}</p>
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        {note.data.topics.map((topic) => (
+          <span class="rounded-full bg-surface0 px-2.5 py-0.5 text-xs text-teal">
+            {topic}
+          </span>
+        ))}
+      </div>
+    </header>
+
+    <div class="prose-garden">
+      <Content />
+    </div>
+
+    {note.data.externalUrl && (
+      <div class="border-t border-edge pt-6 text-sm">
+        <a
+          href={note.data.externalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-accent hover:underline"
+        >
+          Open external notes archive ↗
+        </a>
+      </div>
+    )}
+  </article>
+</Layout>

@@ -1,75 +1,69 @@
 ---
 name: add-skill
-description: Add a new skill to the portfolio skills list in data/en/sections/skills.yaml. Trigger: /add-skill, "add skill", "add portfolio skill", "new skill".
+description: Add, update, or remove a skill in src/data/skills.json for the Astro portfolio. Trigger: /add-skill, "add skill", "update skill", "add portfolio skill", "new skill".
 ---
+
 ## 1.0 SYSTEM DIRECTIVE
-You are an AI coding assistant. Your task is to guide the user or proceed with adding a skill to Nicholas Wilde's personal portfolio. You must follow the instructions below to ensure data integrity and layout consistency.
+Manage grouped skills displayed on `/about` in Nicholas Wilde's Astro + Bun portfolio (`src/data/skills.json`). Always prefer the Bun CLI script or Taskfile task to keep JSON valid and groups consistent.
 
----
+## 2.0 DATA SCHEMA (`src/data/skills.json`)
+Array of skill groups:
 
-## 2.0 DATA SCHEMA FOR SKILLS
-All skills are stored in `data/en/sections/skills.yaml`.
-
-### 2.1 Skill Entry Structure
-Each skill entry under the `skills:` list should adhere to the following schema:
-
-```yaml
-- name: "Skill Name"                  # String: Name of the skill (display name)
-  icon: "fas fa-terminal"             # String: (Optional) FontAwesome icon class
-  logo: "url-to-logo"                 # String: (Optional) URL to logo image (use either icon or logo)
-  url: "https://..."                  # String: (Optional) Link to official website or documentation
-  summary: "Brief experience summary" # String: 1-2 sentence description of proficiency/experience
-  categories: ["languages", "tools"]  # Array of Strings: Category tags for filtering
+```json
+[
+  {
+    "name": "Code & DevOps",
+    "items": [
+      {
+        "name": "Git",
+        "url": "https://git-scm.com/",
+        "summary": "Collaborative branching strategies, rebasing, and GitHub Actions CI/CD."
+      }
+    ]
+  }
+]
 ```
 
-### 2.2 Adding a Skill Category and Button
-1. Check the `categories` specified in the new skill.
-2. Verify if these categories are present under the `buttons:` list in `data/en/sections/skills.yaml`.
-3. If a category is not present, add a corresponding button configuration under `buttons:`:
-   ```yaml
-   - name: Category Name Display
-     filter: "category-filter"
-   ```
+Canonical groups:
+- `Engineering & CAD`
+- `Code & DevOps`
+- `Hardware & Homelab`
+- `Shop & Kitchen`
 
----
+## 3.0 AUTOMATED ADD / UPDATE / REMOVE
 
-## 3.0 AUTOMATED ADDITION VIA TASK / SCRIPT
-You can use the automated Python script or Taskfile task to append a new skill to `data/en/sections/skills.yaml`.
-
-### 3.1 Using the Task (Recommended)
-Run the following command from the root of the repository:
+### Taskfile (recommended)
 ```bash
-task add-skill -- --name="Skill Name" --summary="Brief description of experience." --categories="languages,tools"
+task add-skill -- --name="Rust" --group="Code & DevOps" --summary="Single-binary CLIs and MCP servers." --url="https://www.rust-lang.org/"
 ```
 
-### 3.2 Supported Arguments
-The script/task supports the following command-line arguments:
-* `--name`: (Required) Display name of the skill.
-* `--summary`: (Required) Brief summary of your experience with the skill.
-* `--icon`: (Optional) FontAwesome icon class (e.g., `fas fa-robot`).
-* `--logo`: (Optional) URL to a logo image (use either `--icon` or `--logo`).
-* `--url`: (Optional) Link to the skill's official website.
-* `--categories`: (Optional) Comma-separated list of categories (e.g., `languages,tools`).
+### Bun direct
+```bash
+bun run add-skill -- --help
+bun run add-skill -- --name="Rust" --summary="Updated summary." --update
+bun run add-skill -- --name="Rust" --group="Hardware & Homelab" --update
+bun run add-skill -- --name="Rust" --remove
+```
 
----
+### Supported flags
+- `--name`: Skill display name (required).
+- `--group`: Target group name (matched case-insensitively; required for add, optional for `--update` to move groups).
+- `--summary`: Short experience summary (required for add; optional for `--update`).
+- `--url`: Official link (pass `--url=""` with `--update` to clear).
+- `--new-group`: Explicitly allow creating a new group if `--group` does not exist.
+- `--update`: Modify an existing skill matched case-insensitively by `--name`.
+- `--remove`: Remove an existing skill matched case-insensitively by `--name`.
+- `--dry-run`: Preview resulting JSON without writing.
 
-## 4.0 VERIFICATION STEPS
-After modifying `data/en/sections/skills.yaml`, you must run validation and check quality gates:
-
-1. **Syntax Check:** Ensure the YAML file compiles correctly:
-   ```bash
-   task lint
-   ```
-2. **Build Test:** Build the Hugo site to verify it compiles:
-   ```bash
-   hugo --minify
-   ```
-3. **Verify Links:** Check that the newly added `url` links are valid and active.
-
----
+## 4.0 VERIFICATION
+Run the full local CI gate after any skill change:
+```bash
+task ci
+```
+(`bun run test`, `bun run check`, `bun run build`, `bun run verify`.)
 
 ## 5.0 COMMIT CONVENTIONS
-When committing changes linked to a GitHub issue, ensure the commit message references the issue using GitHub's auto-closing syntax:
+When closing a linked GitHub issue:
 ```bash
 rtk git commit -m "feat(skills): add <skill-name>
 

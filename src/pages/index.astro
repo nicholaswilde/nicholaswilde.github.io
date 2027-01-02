@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Timeline from '../components/Timeline.astro';
+import FeaturedSpotlight from '../components/FeaturedSpotlight.astro';
+import ShelfCard from '../components/ShelfCard.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getRepoStarsMap, resolveStars } from '../lib/github';
+import { SHELVES, SITE } from '../lib/site';
+
+const [projects, notes, photos, starsMap] = await Promise.all([
+  getCollection('projects'),
+  getCollection('notes'),
+  getCollection('photos'),
+  getRepoStarsMap(),
+]);
+
+const featuredProjects = projects
+  .filter((project) => project.data.featured)
+  .sort((a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99))
+  .slice(0, 6);
+
+const shelfCounts = Object.fromEntries(
+  SHELVES.map((shelf) => [
+    shelf.id,
+    projects.filter((project) => project.data.shelves.includes(shelf.id)).length,
+  ]),
+);
+---
+
+<Layout description={SITE.description}>
+  <section aria-labelledby="intro-heading" class="space-y-4">
+    <h1 id="intro-heading" class="text-4xl font-bold tracking-tight text-fg sm:text-5xl">
+      Hey, I&apos;m Nick!
+    </h1>
+    <p class="max-w-2xl text-lg leading-relaxed text-sub">
+      I&apos;m a <span class="font-medium text-fg">Senior Director, Automation Design</span> at{' '}
+      <a
+        href="https://appliedmedical.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+      >
+        Applied Medical
+      </a>
+      , where my team designs custom machines and automation systems. I love figuring out how things
+      work — from Rust CLIs and ESP32 displays to traditional hand-tool furniture.{' '}
+      <a
+        href={SITE.teamMachinesUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+      >
+        Check out the machines →
+      </a>
+    </p>
+
+    <Timeline />
+
+    <p class="pt-2 text-sm text-sub">
+      <span class="font-semibold text-fg">Also:</span> traditional woodworker, sourdough baker, homelabber, gardener.
+    </p>
+  </section>
+
+  <FeaturedSpotlight notes={notes} />
+
+  <section id="shelves" aria-labelledby="shelves-heading" class="mt-14 scroll-mt-20">
+    <div class="mb-4 flex items-baseline justify-between gap-4">
+      <h2 id="shelves-heading" class="text-2xl font-bold tracking-tight text-fg">
+        Shelves
+      </h2>
+      <a href="/projects" class="text-sm font-medium text-accent hover:underline">
+        Browse archive →
+      </a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {SHELVES.map((shelf) => (
+        <ShelfCard shelf={shelf} count={shelfCounts[shelf.id] ?? 0} />
+      ))}
+    </div>
+  </section>
+
+  <PhotoStrip photos={photos} />
+
+  <section aria-labelledby="projects-heading" class="mt-14">
+    <div class="mb-4 flex items-baseline justify-between gap-4">
+      <h2 id="projects-heading" class="text-2xl font-bold tracking-tight text-fg">
+        Open Source &amp; Featured Projects
+      </h2>
+      <a href="/projects" class="text-sm font-medium text-accent hover:underline">
+        All projects ({projects.length}) →
+      </a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {featuredProjects.map((project) => (
+        <ProjectCard
+          project={project}
+          stars={resolveStars(project.data.repo, project.data.stars, starsMap)}
+        />
+      ))}
+    </div>
+  </section>
+</Layout>

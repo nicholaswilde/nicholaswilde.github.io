@@ -1,0 +1,83 @@
+---
+import { NAV_ITEMS, SIDEBAR_LINKS, SITE } from '../lib/site';
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const isActive = (href: string) => {
+  if (href === '/#shelves') return false;
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
+---
+
+<header class="sticky top-0 z-40 border-b border-edge bg-mantle/95 backdrop-blur lg:hidden">
+  <div class="mx-auto flex items-center justify-between px-4 py-3">
+    <a href="/" class="flex items-center gap-2.5">
+      <img
+        src={SITE.avatar}
+        alt={SITE.author}
+        width="32"
+        height="32"
+        class="h-8 w-8 rounded-full border border-edge object-cover"
+      />
+      <span class="text-sm font-bold tracking-tight text-fg">{SITE.title}</span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        class="theme-toggle inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-edge bg-base px-2.5 py-1.5 text-xs font-medium text-fg hover:border-accent"
+        aria-pressed="false"
+        aria-label="Switch to Catppuccin Latte light mode"
+      >
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-label sr-only sm:not-sr-only">Mocha · Dark</span>
+      </button>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex cursor-pointer items-center rounded-lg border border-edge bg-base px-3 py-1.5 text-xs font-medium text-fg hover:border-accent"
+        aria-expanded="false"
+        aria-controls="mobile-menu-panel"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu-panel" class="hidden border-t border-edge bg-mantle px-4 py-4">
+    <nav aria-label="Mobile primary" class="grid grid-cols-2 gap-1.5">
+      {NAV_ITEMS.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3 py-2 text-sm font-medium',
+              active ? 'bg-surface0 text-accent' : 'text-sub hover:bg-base hover:text-fg',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="mt-4 flex flex-wrap gap-2 border-t border-edge pt-3">
+      {SIDEBAR_LINKS.map((link) => (
+        <a
+          href={link.href}
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+          class="rounded-full bg-surface0 px-3 py-1 text-xs font-medium text-sub hover:text-accent"
+        >
+          {link.label}
+          {link.external ? ' ↗' : ''}
+        </a>
+      ))}
+    </div>
+  </div>
+</header>

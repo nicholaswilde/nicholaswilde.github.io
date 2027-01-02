@@ -1,0 +1,111 @@
+[
+  {
+    "name": "Engineering & CAD",
+    "items": [
+      {
+        "name": "SOLIDWORKS",
+        "url": "https://www.solidworks.com/",
+        "summary": "3D CAD modeling, assembly design, drafting, and parametric part creation."
+      },
+      {
+        "name": "SOLIDWORKS PDM",
+        "url": "https://www.solidworks.com/product/solidworks-pdm",
+        "summary": "Engineering data management, workflow administration, vaulting, and version control."
+      },
+      {
+        "name": "VBA",
+        "url": "https://learn.microsoft.com/en-us/office/vba/api/overview/",
+        "summary": "Excel automation macros and SOLIDWORKS API CAD model scripting."
+      }
+    ]
+  },
+  {
+    "name": "Code & DevOps",
+    "items": [
+      {
+        "name": "Bash",
+        "url": "https://www.gnu.org/software/bash/",
+        "summary": "Automated scripts for system configuration, backups, and developer workflows."
+      },
+      {
+        "name": "Git",
+        "url": "https://git-scm.com/",
+        "summary": "Collaborative branching strategies, rebasing, and GitHub Actions CI/CD."
+      },
+      {
+        "name": "Docker",
+        "url": "https://www.docker.com/",
+        "summary": "Containerizing apps, multi-stage builds, and image optimization."
+      },
+      {
+        "name": "Kubernetes",
+        "url": "https://kubernetes.io/",
+        "summary": "Deploying applications on k3s/Kubernetes and writing CRD controllers."
+      },
+      {
+        "name": "Ansible",
+        "url": "https://www.ansible.com/",
+        "summary": "Playbooks and roles for infrastructure provisioning and configuration management."
+      },
+      {
+        "name": "Debian",
+        "url": "https://www.debian.org/",
+        "summary": "Configuring, securing, and maintaining Debian Linux servers and workstations."
+      },
+      {
+        "name": "MCP (Model Context Protocol)",
+        "url": "https://modelcontextprotocol.io/",
+        "summary": "Designing and implementing Rust MCP servers to extend AI coding agents."
+      },
+      {
+        "name": "Agentic Coding",
+        "summary": "Pairing AI-generated code with automated CI/CD testing and coverage tracking."
+      }
+    ]
+  },
+  {
+    "name": "Hardware & Homelab",
+    "items": [
+      {
+        "name": "Homelabbing",
+        "url": "https://en.wikipedia.org/wiki/Home_server",
+        "summary": "Administering and automating home servers, self-hosted services, and networks."
+      },
+      {
+        "name": "Home Assistant",
+        "url": "https://www.home-assistant.io/",
+        "summary": "Advanced home automation dashboards, custom integrations, and YAML configs."
+      },
+      {
+        "name": "ESP32",
+        "url": "https://www.espressif.com/en/products/socs/esp32",
+        "summary": "Programming ESP32/ESP32-S3 microcontrollers and Cheap Yellow Displays (CYD)."
+      },
+      {
+        "name": "ESPHome",
+        "url": "https://esphome.io/",
+        "summary": "Declarative YAML firmware for custom smart home sensors and actuators."
+      }
+    ]
+  },
+  {
+    "name": "Shop & Kitchen",
+    "items": [
+      {
+        "name": "Traditional Woodworking",
+        "url": "https://en.wikipedia.org/wiki/Woodworking",
+        "summary": "Hand planes, chisels, back saws, and classic mortise-and-tenon joinery."
+      },
+      {
+        "name": "Cooking",
+        "url": "https://en.wikipedia.org/wiki/Cooking",
+        "summary": "Knife skills, flavor pairing, daily meal prep, and Cooklang documentation."
+      },
+      {
+        "name": "Baking",
+        "url": "https://en.wikipedia.org/wiki/Baking",
+        "summary": "Sourdough breads, pastries, desserts, and baker-percentage recipe scaling."
+      }
+    ]
+  }
+]

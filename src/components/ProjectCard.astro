@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORY_LABELS } from '../lib/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  stars?: number;
+}
+
+const { project, stars } = Astro.props;
+const { title, summary, year, category, repo, url, flashUrl, albumUrl } = project.data;
+const detailHref = `/projects/${project.id}`;
+const displayStars = typeof stars === 'number' ? stars : project.data.stars;
+---
+
+<article class="flex h-full flex-col justify-between rounded-[14px] border border-edge bg-mantle p-5 transition-colors hover:border-accent">
+  <div>
+    <div class="mb-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="rounded-md bg-surface0 px-2 py-0.5 font-mono text-xs text-sub">
+          {year}
+        </span>
+        <span class="font-mono text-[11px] text-teal">
+          {CATEGORY_LABELS[category] ?? category}
+        </span>
+      </div>
+      {typeof displayStars === 'number' && (
+        <span
+          class="inline-flex items-center gap-1 rounded-md bg-surface0 px-2 py-0.5 font-mono text-xs text-fg"
+          aria-label={`${displayStars} GitHub stars`}
+        >
+          <span aria-hidden="true" class="text-mauve">★</span>
+          {displayStars}
+        </span>
+      )}
+    </div>
+
+    <h3 class="text-lg font-bold tracking-tight text-fg">
+      <a href={detailHref} class="hover:text-accent">
+        {title}
+      </a>
+    </h3>
+
+    <p class="mt-1.5 text-sm leading-relaxed text-sub">
+      {summary}
+    </p>
+  </div>
+
+  <div class="mt-4 flex flex-wrap gap-2 border-t border-edge pt-3 text-xs font-medium">
+    {flashUrl && (
+      <a
+        href={flashUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-md bg-surface0 px-2.5 py-1 text-mauve hover:bg-surface1"
+      >
+        Flash ↗
+      </a>
+    )}
+    {url && (
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-md bg-surface0 px-2.5 py-1 text-accent hover:bg-surface1"
+      >
+        Demo ↗
+      </a>
+    )}
+    {albumUrl && (
+      <a
+        href={albumUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-md bg-surface0 px-2.5 py-1 text-accent hover:bg-surface1"
+      >
+        Photos ↗
+      </a>
+    )}
+    {repo && (
+      <a
+        href={repo}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-md bg-surface0 px-2.5 py-1 text-fg hover:bg-surface1"
+      >
+        Source ↗
+      </a>
+    )}
+    <a
+      href={detailHref}
+      class="rounded-md px-2 py-1 text-sub hover:text-accent"
+    >
+      Details →
+    </a>
+  </div>
+</article>

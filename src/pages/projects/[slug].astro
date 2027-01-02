@@ -1,0 +1,122 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { getRepoStarsMap, resolveStars } from '../../lib/github';
+import { CATEGORY_LABELS } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const starsMap = await getRepoStarsMap();
+const stars = resolveStars(project.data.repo, project.data.stars, starsMap);
+const { Content } = await render(project);
+const { title, summary, year, category, tags, role, repo, url, flashUrl, albumUrl, image } =
+  project.data;
+---
+
+<Layout title={title} description={summary}>
+  <nav aria-label="Breadcrumb" class="mb-6 text-sm text-sub">
+    <a href="/projects" class="hover:text-accent">← Back to Projects</a>
+  </nav>
+
+  <article class="space-y-8">
+    <header class="space-y-4 border-b border-edge pb-6">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-md bg-surface0 px-2.5 py-0.5 font-mono text-xs text-sub">
+          {year}
+        </span>
+        <a
+          href={`/projects?category=${category}`}
+          class="rounded-md bg-surface0 px-2.5 py-0.5 font-mono text-xs text-teal hover:bg-surface1"
+        >
+          {CATEGORY_LABELS[category] ?? category}
+        </a>
+        <span class="rounded-md bg-surface0 px-2.5 py-0.5 font-mono text-xs text-sub">
+          {role}
+        </span>
+        {typeof stars === 'number' && (
+          <span class="inline-flex items-center gap-1 rounded-md bg-surface0 px-2.5 py-0.5 font-mono text-xs text-fg">
+            <span aria-hidden="true" class="text-mauve">★</span>
+            {stars}
+          </span>
+        )}
+      </div>
+
+      <h1 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">{title}</h1>
+      <p class="text-lg leading-relaxed text-sub">{summary}</p>
+
+      <div class="flex flex-wrap gap-2 pt-1 text-sm font-medium">
+        {flashUrl && (
+          <a
+            href={flashUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg bg-mauve px-4 py-2 text-base font-semibold hover:opacity-90"
+          >
+            Flash in Browser ↗
+          </a>
+        )}
+        {url && (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg bg-accent px-4 py-2 text-base font-semibold hover:opacity-90"
+          >
+            Live Demo / Docs ↗
+          </a>
+        )}
+        {albumUrl && (
+          <a
+            href={albumUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg bg-accent px-4 py-2 text-base font-semibold hover:opacity-90"
+          >
+            View Photo Album ↗
+          </a>
+        )}
+        {repo && (
+          <a
+            href={repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg border border-edge bg-mantle px-4 py-2 text-fg hover:border-accent hover:text-accent"
+          >
+            Source on GitHub ↗
+          </a>
+        )}
+      </div>
+    </header>
+
+    {image && (
+      <figure class="overflow-hidden rounded-[14px] border border-edge bg-mantle">
+        <img
+          src={image}
+          alt={title}
+          class="max-h-[420px] w-full object-cover"
+        />
+      </figure>
+    )}
+
+    <div class="prose-garden">
+      <Content />
+    </div>
+
+    {tags.length > 0 && (
+      <div class="flex flex-wrap gap-2 border-t border-edge pt-6">
+        {tags.map((tag) => (
+          <span class="rounded-full bg-surface0 px-3 py-1 font-mono text-xs text-sub">
+            #{tag}
+          </span>
+        ))}
+      </div>
+    )}
+  </article>
+</Layout>

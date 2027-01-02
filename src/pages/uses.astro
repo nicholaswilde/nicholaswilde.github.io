@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { USES_SECTIONS } from '../lib/site';
+---
+
+<Layout
+  title="Uses"
+  description="Homelab stack, CAD & engineering software, CLI tooling, smart home hardware, and woodworking gear used by Nicholas Wilde."
+>
+  <header class="mb-8 space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">Uses</h1>
+    <p class="max-w-2xl text-base text-sub">
+      The homelab stack, engineering software, terminal tools, smart home hardware, and shop gear
+      I reach for day to day.
+    </p>
+  </header>
+
+  <div class="space-y-8">
+    {USES_SECTIONS.map((section) => (
+      <section class="rounded-[14px] border border-edge bg-mantle p-6">
+        <h2 class="text-xl font-bold tracking-tight text-fg">{section.title}</h2>
+        <p class="mt-1 text-sm text-sub">{section.description}</p>
+        <ul class="mt-4 divide-y divide-edge">
+          {section.items.map((item) => (
+            <li class="py-3">
+              <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm font-semibold text-accent hover:underline"
+                  >
+                    {item.name} ↗
+                  </a>
+                ) : (
+                  <span class="text-sm font-semibold text-fg">{item.name}</span>
+                )}
+                <span class="text-sm text-sub">{item.detail}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>

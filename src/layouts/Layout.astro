@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import MobileHeader from '../components/MobileHeader.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — ${SITE.author}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+---
+
+<!doctype html>
+<html lang="en" data-theme="mocha">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.author} href="/rss.xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme = saved === 'latte' || saved === 'mocha' ? saved : 'mocha';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'mocha';
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-base text-fg antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-base"
+    >
+      Skip to content
+    </a>
+
+    <MobileHeader />
+
+    <div class="mx-auto flex min-h-screen w-full max-w-6xl flex-col lg:flex-row">
+      <aside class="hidden lg:block lg:w-[260px] lg:shrink-0 lg:border-r lg:border-edge">
+        <div class="sticky top-0 flex h-screen flex-col overflow-y-auto px-6 py-8">
+          <Sidebar />
+        </div>
+      </aside>
+
+      <div class="flex min-w-0 flex-1 flex-col">
+        <main id="main-content" class="mx-auto w-full max-w-4xl flex-1 px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
+          <slot />
+        </main>
+        <div class="mx-auto w-full max-w-4xl px-5 sm:px-8 lg:px-12">
+          <Footer />
+        </div>
+      </div>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const applyTheme = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          try {
+            localStorage.setItem('theme', theme);
+          } catch {
+            // ignore storage errors
+          }
+          document.querySelectorAll('.theme-toggle').forEach((btn) => {
+            const isLatte = theme === 'latte';
+            btn.setAttribute('aria-pressed', String(isLatte));
+            btn.setAttribute(
+              'aria-label',
+              isLatte ? 'Switch to Catppuccin Mocha dark mode' : 'Switch to Catppuccin Latte light mode',
+            );
+            const label = btn.querySelector('.theme-label');
+            if (label) label.textContent = isLatte ? 'Latte · Light' : 'Mocha · Dark';
+            const icon = btn.querySelector('.theme-icon');
+            if (icon) icon.textContent = isLatte ? '☀️' : '🌙';
+          });
+        };
+
+        const current = document.documentElement.dataset.theme === 'latte' ? 'latte' : 'mocha';
+        applyTheme(current);
+
+        document.querySelectorAll('.theme-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const next = document.documentElement.dataset.theme === 'latte' ? 'mocha' : 'latte';
+            applyTheme(next);
+          });
+        });
+
+        const menuBtn = document.getElementById('mobile-menu-toggle');
+        const menuPanel = document.getElementById('mobile-menu-panel');
+        if (menuBtn && menuPanel) {
+          menuBtn.addEventListener('click', () => {
+            const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            menuBtn.setAttribute('aria-expanded', String(!expanded));
+            menuPanel.classList.toggle('hidden', expanded);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

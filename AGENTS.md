@@ -1,6 +1,8 @@
 # Project Overview
 
-This project is a personal profile website built using the [Hugo](https://gohugo.io/) static site generator and the [Toha](https://themes.gohugo.io/themes/toha/) theme. It leverages Hugo Modules for theme management and Node.js/npm for handling front-end dependencies and asset processing.
+Personal profile and digital garden (`nicholaswilde.io`). On branch `astro`, migrated from Hugo (Toha) to **Astro + Tailwind CSS v4 + Bun** styled with Catppuccin Mocha (default) and Latte (light). Design tokens live in `.agents/design.md` and `src/styles/global.css`.
+
+Legacy Hugo files remain on branch until cutover.
 
 # Project Rules & Guidelines
 

@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const photos = (await getCollection('photos')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout
+  title="Photos"
+  description="Woodworking builds, electronics, and homelab hardware photos from Nicholas Wilde's workshop."
+>
+  <header class="mb-8 space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">Photos</h1>
+    <p class="max-w-2xl text-base text-sub">
+      Snapshots from traditional woodworking projects, custom electronics, and homelab hardware.
+      Click through to each project write-up or full external album.
+    </p>
+  </header>
+
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {photos.map((photo) => (
+      <figure class="flex h-full flex-col overflow-hidden rounded-[14px] border border-edge bg-mantle">
+        <img
+          src={photo.data.image}
+          alt={photo.data.title}
+          loading="lazy"
+          class="h-52 w-full object-cover"
+        />
+        <figcaption class="flex flex-1 flex-col justify-between gap-3 p-4">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-fg">{photo.data.title}</h2>
+              <span class="font-mono text-xs text-sub">{photo.data.date}</span>
+            </div>
+            <p class="text-xs leading-relaxed text-sub">{photo.data.caption}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 border-t border-edge pt-2.5 text-xs font-medium">
+            {photo.data.projectSlug && (
+              <a href={`/projects/${photo.data.projectSlug}`} class="text-accent hover:underline">
+                Project →
+              </a>
+            )}
+            {photo.data.albumUrl && (
+              <a
+                href={photo.data.albumUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-teal hover:underline"
+              >
+                Full Album ↗
+              </a>
+            )}
+          </div>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</Layout>

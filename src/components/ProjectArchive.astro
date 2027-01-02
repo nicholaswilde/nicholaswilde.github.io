@@ -1,0 +1,222 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ARCHIVE_CATEGORIES, CATEGORY_LABELS, SHELVES } from '../lib/site';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  starsById: Record<string, number | undefined>;
+}
+
+const { projects, starsById } = Astro.props;
+
+const sorted = [...projects].sort((a, b) => {
+  const starDiff = (starsById[b.id] ?? -1) - (starsById[a.id] ?? -1);
+  if (starDiff !== 0) return starDiff;
+  return b.data.year.localeCompare(a.data.year) || a.data.title.localeCompare(b.data.title);
+});
+---
+
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+    {ARCHIVE_CATEGORIES.map((category) => (
+      <button
+        type="button"
+        data-filter-btn={category}
+        aria-pressed={category === 'all' ? 'true' : 'false'}
+        class:list={[
+          'filter-btn cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors',
+          category === 'all'
+            ? 'border-accent bg-surface0 text-accent'
+            : 'border-edge bg-mantle text-sub hover:border-surface1 hover:text-fg',
+        ]}
+      >
+        {CATEGORY_LABELS[category]}
+      </button>
+    ))}
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-sub">
+    <p>
+      Showing <span id="project-count" class="font-mono font-semibold text-fg">{sorted.length}</span> of {sorted.length} projects
+      <span id="shelf-indicator" class="hidden"></span>
+    </p>
+    <button
+      id="clear-shelf-btn"
+      type="button"
+      class="hidden cursor-pointer text-accent hover:underline"
+    >
+      Clear shelf filter
+    </button>
+  </div>
+
+  <div id="project-archive-list" class="divide-y divide-edge rounded-[14px] border border-edge bg-mantle">
+    {sorted.map((project) => {
+      const stars = starsById[project.id];
+      const { title, summary, year, category, shelves, repo, url, flashUrl, albumUrl } = project.data;
+      return (
+        <article
+          data-project-item
+          data-category={category}
+          data-shelves={shelves.join(',')}
+          class="flex flex-col gap-3 p-4 transition-colors hover:bg-base/40 sm:flex-row sm:items-start sm:justify-between sm:p-5"
+        >
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href={`/projects/${project.id}`}
+                class="text-base font-bold tracking-tight text-fg hover:text-accent"
+              >
+                {title}
+              </a>
+              <span class="rounded-md bg-surface0 px-2 py-0.5 font-mono text-[11px] text-sub">
+                {year}
+              </span>
+              <span class="rounded-md bg-surface0 px-2 py-0.5 font-mono text-[11px] text-teal">
+                {CATEGORY_LABELS[category] ?? category}
+              </span>
+              {typeof stars === 'number' && stars > 0 && (
+                <span class="inline-flex items-center gap-1 rounded-md bg-surface0 px-2 py-0.5 font-mono text-[11px] text-fg">
+                  <span aria-hidden="true" class="text-mauve">★</span>
+                  {stars}
+                </span>
+              )}
+            </div>
+            <p class="text-sm text-sub">{summary}</p>
+          </div>
+
+          <div class="flex shrink-0 flex-wrap gap-1.5 text-xs font-medium">
+            {flashUrl && (
+              <a
+                href={flashUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md bg-surface0 px-2.5 py-1 text-mauve hover:bg-surface1"
+              >
+                Flash ↗
+              </a>
+            )}
+            {url && (
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md bg-surface0 px-2.5 py-1 text-accent hover:bg-surface1"
+              >
+                Demo ↗
+              </a>
+            )}
+            {albumUrl && (
+              <a
+                href={albumUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md bg-surface0 px-2.5 py-1 text-accent hover:bg-surface1"
+              >
+                Photos ↗
+              </a>
+            )}
+            {repo && (
+              <a
+                href={repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-md bg-surface0 px-2.5 py-1 text-fg hover:bg-surface1"
+              >
+                Source ↗
+              </a>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</div>
+
+<script is:inline define:vars={{ shelfTitles: Object.fromEntries(SHELVES.map((s) => [s.id, s.title])) }}>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('[data-filter-btn]'));
+    const items = Array.from(document.querySelectorAll('[data-project-item]'));
+    const countEl = document.getElementById('project-count');
+    const shelfIndicator = document.getElementById('shelf-indicator');
+    const clearShelfBtn = document.getElementById('clear-shelf-btn');
+
+    let activeCategory = 'all';
+    let activeShelf = '';
+
+    const render = () => {
+      let visible = 0;
+      items.forEach((el) => {
+        const cat = el.getAttribute('data-category') || '';
+        const shelves = (el.getAttribute('data-shelves') || '').split(',').filter(Boolean);
+        const matchesCat = activeCategory === 'all' || cat === activeCategory;
+        const matchesShelf = !activeShelf || shelves.includes(activeShelf);
+        const show = matchesCat && matchesShelf;
+        el.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+
+      buttons.forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter-btn') === activeCategory && !activeShelf;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.classList.toggle('border-accent', isActive);
+        btn.classList.toggle('bg-surface0', isActive);
+        btn.classList.toggle('text-accent', isActive);
+        btn.classList.toggle('border-edge', !isActive);
+        btn.classList.toggle('bg-mantle', !isActive);
+        btn.classList.toggle('text-sub', !isActive);
+      });
+
+      if (shelfIndicator && clearShelfBtn) {
+        if (activeShelf) {
+          const label = shelfTitles[activeShelf] || activeShelf;
+          shelfIndicator.textContent = ` · Shelf: ${label}`;
+          shelfIndicator.classList.remove('hidden');
+          clearShelfBtn.classList.remove('hidden');
+        } else {
+          shelfIndicator.classList.add('hidden');
+          clearShelfBtn.classList.add('hidden');
+        }
+      }
+    };
+
+    const syncUrl = () => {
+      const params = new URLSearchParams();
+      if (activeShelf) params.set('shelf', activeShelf);
+      else if (activeCategory !== 'all') params.set('category', activeCategory);
+      const query = params.toString();
+      const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+      window.history.replaceState({}, '', nextUrl);
+    };
+
+    const initialParams = new URLSearchParams(window.location.search);
+    const paramShelf = initialParams.get('shelf');
+    const paramCategory = initialParams.get('category');
+    if (paramShelf) {
+      activeShelf = paramShelf;
+    } else if (paramCategory) {
+      activeCategory = paramCategory;
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-filter-btn') || 'all';
+        activeShelf = '';
+        syncUrl();
+        render();
+      });
+    });
+
+    if (clearShelfBtn) {
+      clearShelfBtn.addEventListener('click', () => {
+        activeShelf = '';
+        activeCategory = 'all';
+        syncUrl();
+        render();
+      });
+    }
+
+    render();
+  })();
+</script>

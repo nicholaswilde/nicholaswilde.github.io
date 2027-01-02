@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { SITE } from '../../lib/site';
+
+const notes = (await getCollection('notes')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<Layout
+  title="Notes"
+  description="Build logs, hardware notes, homelab write-ups, and links to technical cheatsheets."
+>
+  <header class="mb-8 space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">Notes</h1>
+    <p class="max-w-2xl text-base text-sub">
+      Build logs, hardware write-ups, and reflections from the workshop and homelab.
+    </p>
+  </header>
+
+  <section class="mb-10 rounded-[14px] border border-edge bg-mantle p-5">
+    <h2 class="text-sm font-semibold uppercase tracking-wider text-teal">
+      External Knowledge Base
+    </h2>
+    <p class="mt-1.5 text-sm text-sub">
+      Looking for quick CLI references and long-running sysadmin docs? Browse the standalone notes
+      and cheatsheets repositories.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium">
+      <a
+        href={SITE.notesExternalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-lg bg-surface0 px-3.5 py-2 text-accent hover:bg-surface1"
+      >
+        Full Notes Archive ↗
+      </a>
+      <a
+        href={SITE.cheatsheetsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-lg bg-surface0 px-3.5 py-2 text-fg hover:bg-surface1"
+      >
+        Cheatsheets ↗
+      </a>
+    </div>
+  </section>
+
+  <ul class="divide-y divide-edge rounded-[14px] border border-edge bg-mantle">
+    {notes.map((note) => (
+      <li class="p-5 transition-colors hover:bg-base/40">
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2 class="text-lg font-bold tracking-tight text-fg">
+            <a href={`/notes/${note.id}`} class="hover:text-accent">
+              {note.data.title}
+            </a>
+          </h2>
+          <time
+            datetime={note.data.date.toISOString()}
+            class="shrink-0 font-mono text-xs text-sub"
+          >
+            {formatDate(note.data.date)}
+          </time>
+        </div>
+        <p class="mt-1.5 text-sm text-sub">{note.data.summary}</p>
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          {note.data.topics.map((topic) => (
+            <span class="rounded-full bg-surface0 px-2.5 py-0.5 text-xs text-teal">
+              {topic}
+            </span>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ul>
+</Layout>
