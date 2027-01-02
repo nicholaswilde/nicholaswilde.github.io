@@ -48,6 +48,7 @@ export const SOCIAL_LINKS = [
   { label: 'Instagram', href: 'https://www.instagram.com/wildewoodworking/' },
   { label: 'Keybase', href: 'https://keybase.io/nicholaswilde' },
   { label: 'GPG Key', href: 'https://github.com/nicholaswilde.gpg' },
+  { label: 'ORCID', href: 'https://orcid.org/0000-0003-1671-6022' },
   { label: 'PayPal', href: 'https://www.paypal.com/paypalme/nicholaswilde' },
 ];
 

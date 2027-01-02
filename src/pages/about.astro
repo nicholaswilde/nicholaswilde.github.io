@@ -114,7 +114,7 @@ import { SITE, SKILL_GROUPS, SOCIAL_LINKS } from '../lib/site';
             <a
               href={link.href}
               target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-              rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+              rel={link.href.startsWith('mailto:') ? undefined : 'me noopener noreferrer'}
               class="inline-flex rounded-lg border border-edge bg-mantle px-3.5 py-2 text-sm font-medium text-sub transition-colors hover:border-accent hover:text-accent"
             >
               {link.label}
